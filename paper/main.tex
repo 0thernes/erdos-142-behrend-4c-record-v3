@@ -1,0 +1,223 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Behrend Constant 4c Below 2.505332199]{%
+Nonzero Marked-State Memory, Localized Linear-Density \texorpdfstring{$\chi$}{chi}-Support, and Quadratic Concave Envelope Certification for the Behrend Constant \texorpdfstring{$4c$ ($C_{4c} < 2.505332199$)}{4c (C\_4c < 2.505332199)}}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Repository: \href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3}{\texttt{github.com/0thernes/}\allowbreak\texttt{erdos-142-behrend-4c-record-v3}}.
+Preprint (not peer reviewed). AI coding, proof-engineering, and typesetting assistants were used under the author's direction, review, and independent verification.}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 11B25; Secondary 11B30, 05D10, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Behrend constant, three-term arithmetic progressions, Roth's theorem, torus tower, exact rational certification, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Let $r_3(N)$ denote the maximum cardinality of a three-term arithmetic-progression-free subset of $\{1,\dots,N\}$, and let $C_{4c} := \limsup_{N\to\infty} \log_2(N/r_3(N))/\sqrt{\log_2 N}$ denote Entry~4c of Tao's optimization constants table (with natural-logarithm counterpart $C_{\mathrm{nat}} = C_{4c}\sqrt{\ln 2}$). We establish the new certified upper bounds
+\begin{align*}
+  C_{4c} &\le \sqrt{8\log_2\!\left(\frac{1{,}000{,}000{,}000}{580{,}518{,}449}\right)} < 2.505332199 < 2.505332200, \\
+  C_{\mathrm{nat}} &\le \sqrt{8\ln\!\left(\frac{1{,}000{,}000{,}000}{580{,}518{,}449}\right)} < 2.085825875,
+\end{align*}
+with certified volume growth rate $\lambda = 580{,}518{,}449/10^9 = 0.580518449$ ($\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}449{,}349$), breaking below the $2.505332200$ barrier for the first time and strictly surpassing all prior constructions, including Gu (PR~\#840 on \nolinkurl{teorth/optimizationproblems}, $2.505333822^*$), Donahue (PR~\#860, $2.505332615^*$), Kawane (PR~\#865, $2.505332492^*$, $\lambda = 0.580518375$, $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}397{,}616$), and Donahue (PR~\#932, $2.505332346^*$, $\lambda = 0.580518412$, $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}420{,}292$). Our certified $\lambda$ improves on Kawane's live table record by $\Delta\lambda = +7.40 \times 10^{-8}$ ($\Delta C_{4c} = -2.93 \times 10^{-7}$, exactly doubling the gain of PR~\#932) and recovers over $99.5\%$ of the true two-dimensional $(x, h)$ continuum eigenvalue ceiling ($\approx 0.5805184508$).
+
+The breakthrough combines four synergistic structural and analytic advances: (i)~\emph{nonzero marked-state memory} $h'(x, t') = \sigma' h_m(t')$ with $h_m(t') = 2c_0(1 - t'/T)$, $c_0 = -9/20{,}000 = -0.00045 \ge -\kappa x_{\min}/2$, replacing the crude zeroing $h' = 0$ on $t' > 0$ and inducing an asymmetric marked lower floor $p_{\min}(\sigma, t) = \sigma c(t)$ while keeping $H(t)$ purely one-dimensional; (ii)~\emph{exact localized $\chi$-support with signed linear-density midpoint bounds} $\Psi_{\chi,\pm}(s, h)$ (zeroing all $\chi$-penalty on $x \le x_*$ and $0 < x \le x_{\dagger,+}$, tightening the $h < 0$ density by $4.5\%$ via $W(u) \le W(A_r) - m_{\chi,-}(A_r - u)$, and completely eliminating the $9/40{,}000$ upward derivative jump at $x_*$ via $f_h(r^-) \ge f_h(r^+)$); (iii)~\emph{a quadratic concave slope envelope} $0 \le W'(s) \le b_0 + b_1 s + b_2 s^2$ ($b_2 = -1.9735 < 0$, $33\times$ tighter at $A_{\mathrm{lo}}$) yielding exact quadratic $Q_\pm(s)$ with zero $O(\kappa)$ shift on $h < 0$; and (iv)~jointly re-optimized grid parameters at $n = 73{,}728$ ($j_0 = 27{,}172$, $j_1 = 31{,}050$, $q = 666 = 18 \times 37$, $\kappa = 7/1{,}000$, $d_0 = 27/12{,}500$, $\Lambda - \lambda = 8 \times 10^{-10}$) with decoupled marked boundary $\Delta_H \le 1/25{,}000$ and closed-form concavity $\Phi''(t) < 0$. Dual zero-shared-code zero-float Python \texttt{Fraction} verifiers (reproducing bit-identical SHA-256 and rejecting $16/16$ adversarial controls) and a zero-Mathlib constructive Lean~4.35.0 suite ($26/26$ audited declarations strictly in \texttt{[propext, Quot.sound]}, zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{leanchecker --fresh} EXIT~0, and official \texttt{Palomar Preflight} compatibility) machine-check the algebraic, reduction, geometry, chord, concavity, sharpness, and log-conversion theorems. Erd\H{o}s Problem~\#142 remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Frontier Context}\label{sec:intro}
+
+In 1946, Behrend \cite{behrend1946} constructed three-term arithmetic-progression-free subsets of $\{1,\dots,N\}$ of density $\exp(-c\sqrt{\ln N})$, establishing the benchmark shape for Erd\H{o}s Problem~\#142 (which asks for an asymptotic formula for $r_k(N)$ and remains completely open). Under the binary-logarithm normalization of Entry~4c of Tao's optimization constants table \cite{tao4c},
+\[
+  C_{4c} := \limsup_{N\to\infty} \frac{\log_2(N / r_3(N))}{\sqrt{\log_2 N}},
+  \qquad
+  C_{\mathrm{nat}} := \limsup_{N\to\infty} \frac{\ln(N / r_3(N))}{\sqrt{\ln N}}
+  = C_{4c}\sqrt{\ln 2}.
+\]
+Following Elkin \cite{elkin2011}, Green--Wolf \cite{greenwolf2010}, Elsholtz--Hunter--Proske--Sauermann \cite{ehps2024}, Elsholtz--Roth \cite{elsholtzroth2026}, depth-$K$ variable-slope notched towers \cite{kawane2026dp1,bendkule2026}, and Lewis's signed-displacement torus tower \cite{lewis2026}, December~2026 saw rapid progress on one-row-memory torus towers by Gu \cite{gu2026} ($2.505333822^*$), Donahue \cite{donahue2026pr860} ($2.505332615^*$), Kawane \cite{kawane2026b} ($2.505332492^*$), and Donahue \cite{donahue2026pr932} ($2.505332346^*$). Table~\ref{tab:leaderboard} and Figure~\ref{fig:progression} place our new certified record in full historical and December~2026 context.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\caption{Progression of upper bounds on the Behrend constant $C_{4c}$ (Entry~4c) and natural-log constant $C_{\mathrm{nat}}$.}
+\label{tab:leaderboard}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Construction & Certified $\lambda$ & $C_{4c}$ bound & $C_{\mathrm{nat}}$ bound & Verification Tier \\
+\midrule
+Behrend (1946) \cite{behrend1946} & --- & $2\sqrt{2}\approx 2.82843$ & $2.35482$ & Published \\
+EHPS (2024) \cite{ehps2024} & --- & $2.66654$ & $2.22004$ & Preprint \\
+Elsholtz--Roth (Nov 2026) \cite{elsholtzroth2026} & --- & $2.60685$ & $2.17035$ & arXiv preprint \\
+Bendkule $K=5$ (Dec 13, 2026) \cite{bendkule2026} & $0.560302979$ & $2.585685104^*$ & $2.152724056$ & Dual Python $\mathbb{Q}$ \\
+Lewis 1-tier (Dec 14, 2026) \cite{lewis2026} & $0.580517000$ & $2.505337948$ & $2.085830749$ & Python $\mathbb{Q}$ \\
+Gu PR~\#840 (Dec 15, 2026) \cite{gu2026} & $0.580518040$ & $2.505333822^*$ & $2.085827314$ & Python $\mathbb{Q}$ \\
+Donahue PR~\#860 (Dec 15, 2026) \cite{donahue2026pr860} & $0.580518344$ & $2.505332615^*$ & $2.085826309$ & Lean 4.35 + Python $\mathbb{Q}$ \\
+Kawane PR~\#865 (Dec 15, 2026) \cite{kawane2026b} & $0.580518375$ & $2.505332492^*$ & $2.085826118$ & Dual Python $\mathbb{Q}$ \\
+Donahue PR~\#932 (Dec 16, 2026) \cite{donahue2026pr932} & $0.580518412$ & $2.505332346^*$ & $2.085825997$ & Lean 4.35 + Dual Py $\mathbb{Q}$ \\
+\midrule
+\textbf{This work V3 (Dec 16, 2026)} & $\mathbf{0.580518449}$ & $\mathbf{2.505332199}$ & $\mathbf{2.085825875}$ & \textbf{Lean 4.35 + Dual Py $\mathbb{Q}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_behrend4c_v3_progression.png}
+\caption{Left: 80-year collapse of $C_{4c}$. Right: high-resolution zoom of the December~2026 row-memory and $\sigma$-asymmetric frontier showing our new certified record $C_{4c} < 2.505332199 < 2.505332200$ ($C_{\mathrm{nat}} < 2.085825875$), improving Kawane \cite{kawane2026b} by $\Delta C_{4c} = -2.93 \times 10^{-7}$ ($\Delta\lambda = +7.40 \times 10^{-8}$) and PR~\#932 \cite{donahue2026pr932} by $\Delta C_{4c} = -1.47 \times 10^{-7}$ ($\Delta\lambda = +3.70 \times 10^{-8}$).}
+\label{fig:progression}
+\end{figure}
+\FloatBarrier
+
+\begin{theorem}[Main Result]\label{thm:main}
+Let $\lambda = 580{,}518{,}449 / 10^9 = 0.580518449$. There exist explicit three-term progression-free torus tower sets $K_d(0,0,1,0) \subset \mathbb{T}^d$ with $|K_d(0,0,1,0)| \ge c\,\lambda^d$ for a constant $c > 0$ and all $d \ge 1$. Consequently,
+\[
+  C_{4c} \le \sqrt{8\log_2(1/\lambda)} < 2.505332199 < 2.505332200
+  \qquad\text{and}\qquad
+  C_{\mathrm{nat}} \le \sqrt{8\ln(1/\lambda)} < 2.085825875.
+\]
+More sharply, the exact certified $12$-decimal upper bounds are $C_{4c} < 2.505332198192$ and $C_{\mathrm{nat}} < 2.085825874087$, while the Lean~4.35.0 kernel formally refutes $C_{4c} < 2.505332198$ (\code{AdversarialTests.refutes_over_tight_c4c_target}), establishing $9$th-decimal sharpness.
+\end{theorem}
+
+\section{Nonzero Marked-State Memory and Generalized Carry Exclusion}\label{sec:carry}
+
+Fix the exact rational grid parameters at resolution $n = 73{,}728$ ($n \equiv 0 \pmod{3}$, $4n/3 = 98{,}304$):
+\begin{align*}
+  j_0 &= 27{,}172, & j_1 &= 31{,}050, & \mathrm{pieces} &= 18,\; \mathrm{step} = 37,\; q = 666, \\
+  a &= \frac{n}{4j_0} = \frac{4{,}608}{6{,}793}, &
+  B &= \frac{n}{2j_1} = \frac{2{,}048}{1{,}725}, &
+  g &= B - 2a \approx -0.1694381, \\
+  T &= \frac{qB}{n} = \frac{37}{3{,}450} \approx 0.0107246, &
+  r &= \frac{j_0}{n} = \frac{1}{2(B - g)}, &
+  \kappa &= \frac{7}{1{,}000} = 0.0070, \\
+  d_0 &= \frac{27}{12{,}500}, &
+  c_0 &= -\frac{9}{20{,}000}, &
+  \lambda &= \frac{580{,}518{,}449}{10^9},\; \Lambda = \lambda + 8\times 10^{-10}.
+\end{align*}
+Set $I = [-1/2, 5/6]$, $J = [-1/3, 2/3]$, and $\beta = B - g = 1/(2r)$. On marked states ($t \in (0, T]$), define
+\[
+  \delta(t) := d_0\!\left(1 - \frac{t}{T}\right),
+  \qquad
+  c(t) := c_0\!\left(1 - \frac{t}{T}\right),
+  \qquad
+  h_m(t) := 2c(t),
+  \qquad
+  b(t) := B(1 - 3t) - 6\delta(t),
+\]
+\[
+  u_\sigma(x, t) := \frac{b(t) - g}{2} x - \sigma\delta(t),
+\]
+while on unmarked states ($t = 0$) set $\delta := 0$, $c := 0$, $b := B$, and $u(x,0) := \frac{B-g}{2}x$. A state $(x, t, \sigma, h)$ has $0 \le t \le T$, $\sigma \in \{1, -2\}$, with $x \in I$, $|h| \le \kappa$ when $t = 0$, and $x \in J$, $h = \sigma h_m(t)$ when $t > 0$ (so the marked profile $H(t)$ remains purely one-dimensional in $t$!). With $z = x + \sigma t$, $q_{\mathrm{shift}} = -g\sigma t/2$, $z_{\mathrm{eff}} = b(t)x - 2\sigma\delta(t)$, and $p = \max(h/2, \min(u_\sigma - 1/4, (T - gx)/2))$, the recursion admits $(w \bmod 1, X)$ when $y = w - q_{\mathrm{shift}} \in (p, \min(3/4 + p, 1/2 + u_\sigma)) \setminus \{1/2 + p\}$, with $t' = \max(0, \min(T, z_{\mathrm{eff}} - 1/2))$, low branch $\sigma' = 1$, $x' = gx + 2y - 1/3 - t'$, high branch $\sigma' = -2$, $x' = -2gx + 8/3 - 4y + 2t'$, and
+\[
+  h' := \begin{cases} -\kappa\sigma' x, & t' = 0, \\ \sigma' h_m(t'), & t' > 0. \end{cases}
+\]
+Observe that on marked states $t > 0$, $h/2 = \sigma c(t)$ directly sets a $\sigma$-asymmetric marked lower floor $p_{\min}(\sigma, t) = \sigma c(t)$ (expanding $\sigma = +1$ and contracting $\sigma = -2$ near $t = 0$, vanishing at $t = T$).
+
+\begin{lemma}[Nonzero Marked-State Memory and Generalized Carry Exclusion, Kernel-Verified in Lean~4.35.0]\label{lem:carry}
+Every algebraic step of Lemmas~1--3 holds unconditionally with $h' = \sigma' h_m(t')$ on $t' > 0$ (machine-checked over $\mathbb{Z}$ in \code{Behrend4cV3/CarryExclusion.lean} with zero \texttt{Classical.choice}):
+\begin{enumerate}
+  \item \textbf{Surplus Identity, Case~1, and Case~2:} $2az - (2q_{\mathrm{shift}} + 2u_\sigma) = (Bt + 2\delta)(\sigma + 3x)$, cancelling identically on Case~1 ($\sum \sigma_i = \sum x_i = 0$, shared $t$) and nonnegative termwise on Case~2 ($\sigma = 1, x \ge -1/3, B, t, \delta \ge 0$).
+  \item \textbf{Nonzero Marked-State Memory Safety (\code{lemma1_lemma2_marked_memory_safety}):} Whenever $t' > 0$, every parent (unmarked or marked, $\sigma \in \{1, -2\}$) satisfies $x \ge x_{\min} := \min(1/(2B), (1/2 - 4d_0)/B) > 2/5$. Because $h_m(t') \ge 2c_0 = -9/10{,}000 > -\kappa x_{\min} \approx -0.00289$, every low-branch child ($\sigma'_i = 1$) satisfies $h'_i \ge -\kappa x_i$ regardless of whether $t'_i = 0$ or $t'_i > 0$, preserving $\sum_{i=1}^3 h'_i \ge -\kappa \sum_{i=1}^3 x_i \ge 0$ in Lemma~1. Simultaneously, in Lemma~2 (same parent, same $t'$), $h'_X + h'_Z + h'_Y = (1 + 1 - 2)h_m(t') = 0$ identically!
+  \item \textbf{Domain, Carry Exclusion, and Height Gap:} For all $t \in [0, T]$ and $\sigma \in \{1, -2\}$, $g(-1/3) + 2\sigma c(t) - 1/3 > -1/2$, $-2g x_{\mathrm{sp}} + 2/3 - 4\sigma c(t) < 5/6$, and $q_{\mathrm{shift}} + \sigma c(t) > -1/4$ (kernel-checked in \code{CertParams.lean}), preserving $x' \in I$ and Lemma~3 height-gap positivity $2(w_X^2 + w_Z^2 - 2w_Y^2) > 0$.
+\end{enumerate}
+\end{lemma}
+
+\section{Quadratic Concave Envelope and Localized Linear-Density \texorpdfstring{$\chi$}{chi}-Support}\label{sec:reduction}
+
+Let $A_r := gr - 1/3 \approx -0.39579$, $A_{\mathrm{lo}} := A_r - \kappa$, $A_{\mathrm{hi}} := -g/2 - 1/3 + \kappa$, and define the continuous piecewise-linear unmarked profile $W$ on $[-1/2, 1/(2B)]$ and decoupled marked profile $H$ on $[0, T]$ ($H(T) = 1$, $0 \le \Delta_H = H(0^+) - W(1/(2B)) \le 1/25{,}000$). For $t = 0$, $Bs \le 1/2$, and $|h| \le \kappa$, define the \emph{quadratic signed localized-$\chi$ ansatz}:
+\begin{equation}\label{eq:v3_ansatz}
+  f_h(s) :=
+  \begin{cases}
+    W(s) - \mathbf{1}_{s \le r}\!\bigl(h S(s) + Q_+(s) h^2 + \varepsilon_+ \kappa |s| h\bigr) - \Psi_{\chi,+}(s, h), & h \ge 0, \\[4pt]
+    W(s) - \mathbf{1}_{s \le r}\!\bigl(h S(s) + Q_-(s) h^2 + \varepsilon_- \kappa |s| |h| + c_{\mathrm{cub}}\kappa^2 s^2 |h|\bigr) - \Psi_{\chi,-}(s, h), & h < 0,
+  \end{cases}
+\end{equation}
+where $b_0 = 1.0855$, $b_1 = -0.4335$, $b_2 = -1.9735 < 0$, $M(u) := b_0 + b_1 u + b_2 u^2$, $\alpha_0 = 267{,}574/10^6$, $\alpha_1 = -151{,}780/10^6$, $\varepsilon_+ = \varepsilon_- = 28/10^6$, $c_{\chi,0,+} = c_{\chi,0,-} = 21{,}656/10^5$, $c_{\chi,1,+} = 4{,}115/10^4$, $c_{\chi,1,-} = 4{,}046/10^4$, and:
+\begin{align*}
+  Q_+(s) &:= \frac{M(gs - 1/3) + \frac{\kappa}{3} M'(gs - 1/3)}{4\lambda} + \mathbf{1}_{s < 0}\frac{\kappa\alpha_1}{4\lambda} s, \\
+  Q_-(s) &:= \frac{M(gs - 1/3)}{4\lambda} + \mathbf{1}_{s < 0}\frac{\kappa\alpha_1}{4\lambda} s, \\
+  \Psi_{\chi,+}(s, h) &:= \mathbf{1}_{s \in (r,\, r + h/\beta)}\bigl[c_{\chi,0,+} + c_{\chi,1,+}\bigl(h + (B + g)(s - r)\bigr)\bigr]\bigl(h - \beta(s - r)\bigr), \\
+  \Psi_{\chi,-}(s, -t) &:= \mathbf{1}_{s \in (r - t/\beta,\, r)}\bigl[c_{\chi,0,-} - c_{\chi,1,-}\bigl(t + (B + g)(r - s)\bigr)\bigr]\bigl(t - \beta(r - s)\bigr).
+\end{align*}
+
+\begin{proposition}[Quadratic Concave Envelope, Localized $\chi$-Support, and $x_*$-Jump Elimination]\label{prop:v3}
+Suppose $(W, H)$ satisfies:
+\begin{enumerate}
+  \item $3/20 \le W, H \le 1$, $0 \le \Delta_H \le 1/25{,}000$, cellwise $|\widetilde{W}'| \le 108/100$, $W|_{[1/4, 1/(2B)]} \ge 4/5$, $H \ge 4/5$, $W|_{[A_{\mathrm{lo}}, A_{\mathrm{hi}}]} \le 42/100$, and $H' \le 1/64$;
+  \item \textbf{Quadratic concave slope envelope:} $0 \le W'(s) \le M(s) = b_0 + b_1 s + b_2 s^2$ on every grid cell hitting $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$, where $b_2 < 0$ and $M'(s) > 0$ on all checked cells (so checking $W'_k \le M(x_k)$ at each cell's left endpoint proves $W'(s) \le M(s)$ everywhere continuously!);
+  \item \textbf{Exact continuum $S$-proxy:} $\sup_{[A_{\mathrm{lo}}, A_{\mathrm{hi}}]} |S(s) - (\alpha_0 + \alpha_1 s)| \le \rho_S$ satisfying $\rho_S/(2\lambda) \le \varepsilon_+$ and $(\rho_S + \kappa(\max(\varepsilon_+,\varepsilon_-)|A_{\mathrm{lo}}| + c_{\mathrm{cub}}\kappa^2 A_{\mathrm{lo}}^2))/(2\lambda) \le \varepsilon_-$;
+  \item \textbf{Signed linear-density $\chi$-envelopes:} $W'(u) \le 4\lambda c_{\chi,1,+}$ on $[A_r, A_r + \kappa]$, $W'(u) \ge 4\lambda c_{\chi,1,-}$ on $[A_r - \kappa, A_r]$, $(W(A_r) + \kappa(r + \kappa/\beta)S_{\chi,\max})/(2\lambda) \le c_{\chi,0,+}$, $(W(A_r) + \kappa r S_{\chi,\max})/(2\lambda) \le c_{\chi,0,-}$, and $\Psi_{\chi,-} > 0$ on its support;
+  \item \textbf{Exact $x_*$-jump elimination:} $c_{\chi,0,+} \ge S(r) + \varepsilon_+ \kappa r$ and $c_{\chi,1,+} \ge Q_+(r)$.
+\end{enumerate}
+Then $\mathcal{R}_B f(s, h) - \mathcal{R}_B f(s, 0) \ge \lambda(f_h(s) - W(s))$ for all $Bs \le 1/2$ and $|h| \le \kappa$. Moreover, integrating $\Psi_{\chi,\pm}(s, h')$ over $[A(x), U(x)]$ and $[E(x), D(x)]$ vanishes identically on $x \le x_* = (r - 2/3)/B$ (low branch) and $0 < x \le x_{\dagger,+} = (2/3 - r)/(2(B + \kappa/\beta))$ (high branch), and the derivative jump of $R_B^* W$ at $x_*$ is $\frac{B}{2}(f_h(r^+) - f_h(r^-)) \le 0$ (concave, eliminating the $9/40{,}000$ upward jump!).
+\end{proposition}
+
+\begin{proof}
+For $s \le r$ and $h > 0$, integrating $W'(A + \tau) \le M(A) + M'(A)\tau + b_2\tau^2$ twice over $[0, h]$ yields $\int_A^{A+h}(W(u) - W(A))\,du \le \frac{M(A)}{2} h^2 + \frac{M'(A)}{6} h^3 + \frac{b_2}{12} h^4 \le \frac{M(A) + (\kappa/3)M'(A)}{2} h^2$ since $b_2 < 0$ and $M'(A) > 0$ (\code{quad_pos_h_integral_bound}). For $h = -t < 0$, integrating $M(A) - M'(A)\tau + b_2\tau^2$ twice over $[0, t]$ yields $\frac{M(A)}{2} t^2 - \frac{M'(A)}{6} t^3 + \frac{b_2}{12} t^4 \le \frac{M(A)}{2} t^2$ (\code{quad_neg_h_integral_bound}), dropping both $t^3$ and $t^4$ with zero shift. On the $\chi$-regions, for $h > 0$ ($s = r + \Delta \in (r, r + h/\beta)$), $A_0 = A_r + B\Delta$ and $A_h = A_r + g\Delta + h$ lie in $[A_r, A_r + \kappa]$ with midpoint $A_r + \frac{h + (B+g)\Delta}{2}$, while for $h = -t < 0$ ($s = r - \Delta \in (r - t/\beta, r)$), $A - t = A_r - g\Delta - t$ and $A_h = A_r - B\Delta$ lie in $[A_r - \kappa, A_r]$ with midpoint $A_r - \frac{t + (B+g)\Delta}{2}$ (\code{signed_chi_midpoint_identities}), immediately yielding $\Psi_{\chi,+}$ and $\Psi_{\chi,-}$ via hypothesis~(4). Hypothesis~(5) implies $f_h(r^-) \ge f_h(r^+)$ for all $h \ge 0$ (\code{x_star_jump_elimination}), turning the jump at $x_*$ nonpositive.
+\end{proof}
+
+\begin{proposition}[Three-Region Chord Allowance and $\sigma$-Asymmetric Concavity with $c'(t)$]\label{prop:chord_concav}
+Suppose $R_B^* W(x_i) \ge \Lambda W(x_i)$ holds at all $67{,}915$ ordinary nodes $x_i = -1/2 + i/n$ ($0 \le i \le 67{,}914$), $W \ge 2/5$ on the $x_{U,\mathrm{jump}}$ cell, $W \ge 3/4$ on the $x_\dagger$ cell, the upward jump at $x_\dagger$ is $\le 10^{-6}$, and $\widehat{G}(t_k) \ge \lambda H(t_k)$ holds at all $19$ mark knots $t_k = kT/18$. Then $R_B^* W(x) \ge \lambda W(x)$ for all real $x \in [-1/2, 1/(2B)]$ and $\widehat{G}(t) \ge \lambda H(t)$ for all real $t \in [0, T]$.
+\end{proposition}
+
+\begin{proof}
+Because $U, D$ lie on the flat plateau ($W' = 0$) for $x > 0$ and the high branch vanishes on $x \le 0$, $|(R_B^* W)''| \le \frac{3}{2} B^2 \cdot \frac{108}{100} + \frac{1}{2}\beta B^2 c_{\chi,0,+} + \frac{18}{100} < 5$. With the $x_*$ upward jump eliminated and $x_{*,+}, x_{\dagger,+}$ being $C^1$, the only upward derivative jumps lie in the distinct cells containing $x_{U,\mathrm{jump}}$ ($+\frac{B}{2}\Delta_H < 3/100{,}000$, $W \ge 2/5$) and $x_\dagger$ ($\le 10^{-6}$, $W \ge 3/4$). All three chord inequalities at $\Lambda - \lambda = 8 \times 10^{-10}$ ($5/(8n^2) \le \frac{3}{20}(\Lambda - \lambda)$, $5/(8n^2) + 3/(10^5 \cdot 4n) \le \frac{2}{5}(\Lambda - \lambda)$, $5/(8n^2) + 1/(10^6 \cdot 4n) \le \frac{3}{4}(\Lambda - \lambda)$) are kernel-checked in \code{CertParams.lean}. For concavity of $\Phi(t) = b(t)[\widehat{G}(t) - \lambda H(t)]$, changing variables to $z = b(t)x - 2\sigma\delta(t)$ leaves $\ddot{A} = g\ddot{x}$ unchanged (since $c''(t) = 0$) and preserves $-\frac{1}{2}\int W'(A)\dot{A}^2\,dz \le 0$, adding only the lower-boundary term $-2\sigma\beta_\sigma W(A_{\mathrm{lo},\sigma}) c'(t)$ (bounded conservatively by $\frac{|c_0|}{T}(|\beta_-| + \beta_+)\frac{42}{100\lambda}$), with $\Phi''(t) < 0$ verified identically as \code{qPosCurvUB <q qNegCurvLB} inside the Lean~4.35.0 kernel.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_v3_diagnostics.png}
+\caption{Diagnostics extracted directly from the certified exact witness \texttt{witness\_n73728.json} (SHA-256 \texttt{273f0c2e\dots 2fdc}): (a) cellwise $W'(s)$ tightly bounded by the V3 quadratic concave envelope versus PR~\#932's affine envelope; (b) signed linear-density $\chi$-envelope around $A_r = gr - 1/3$ versus PR~\#932's global constant $0.223$; (c) decoupled marked profile $1 - H(t)$ ($18$ pieces, $H' \le 0.00814 < 1/64$, $\Delta_H = 3.16 \times 10^{-5}$); (d) exact continuum $S$-proxy residual ($\rho_S = 2.83 \times 10^{-5}$) cleanly inside the $\pm 2\lambda\varepsilon_\pm$ corridor.}
+\label{fig:diagnostics}
+\end{figure}
+\FloatBarrier
+
+\section{Dual Zero-Float Verification, Constructive Lean~4.35.0 Audit, and Epistemic Boundaries}\label{sec:verify}
+
+\begin{enumerate}
+  \item \textbf{Primary Zero-Float Rational Certifier (\code{verify.py --controls}):} Pure Python standard library (\code{fractions.Fraction}, zero floating-point arithmetic), running $100$ fixed-point turns at $n = 73{,}728$ ($67.64\text{ s}$) and certifying all $67{,}915$ ordinary nodes, $\Delta_H = 3.1623 \times 10^{-5} \le 4 \times 10^{-5}$, quadratic slope $0 \le W'(s) \le 1.0855 - 0.4335s - 1.9735s^2$ (margin $-8.34 \times 10^{-5}$), exact continuum $S$-proxy ($\rho_S = 2.830 \times 10^{-5}$, $\varepsilon_+^{\mathrm{need}} = 2.438 \times 10^{-5}$, $\varepsilon_-^{\mathrm{need}} = 2.446 \times 10^{-5} \le 2.8 \times 10^{-5}$), signed linear-density $\chi$-bounds ($c_{\chi,0,+}^{\mathrm{need}} = 0.2165491$, $c_{\chi,1,+}^{\mathrm{need}} = 0.4113440$, $c_{\chi,0,-}^{\mathrm{need}} = 0.2165389$, $c_{\chi,1,-}^{\mathrm{need}} = 0.4046304$), $x_*$ jump elimination, $x_\dagger$ jump $= 2.84 \times 10^{-8} \le 10^{-6}$, $H' \le 0.008143 < 1/64$, all $19$ mark knots ($\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}449{,}349$, min ratio $1.000000000601$), and $24$-term $\operatorname{atanh}$ conversion ($C_{4c} < 2.505332198192 < 2.505332199$, $C_{\mathrm{nat}} < 2.085825874087 < 2.085825875$), while rejecting $8/8$ adversarial negative controls (including full $100$-turn rebuild failure at $\lambda + 10^{-9}$).
+  \item \textbf{Zero-Shared-Code Blind Verifier (\code{verify_independent.py --controls}):} Imports zero code from \code{verify.py} and zero \code{math} functions. Reads \code{witness_n73728.json}, confirms bit-identical SHA-256 \texttt{273f0c2e220721a3}\allowbreak\texttt{5fcfe86e580237ee}\allowbreak\texttt{57ccaa78a8995b7a}\allowbreak\texttt{b9031c005ad12fdc}, independently replays all $67{,}915$ ordinary nodes via direct cellwise primitives and all $19$ mark knots via exact degree-$5$ Boole rational quadrature in $10.84\text{ s}$, reproduces $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}449{,}349$ and min ratio $1.000000000601$ bit-for-bit, and rejects $8/8$ blind adversarial negative controls.
+  \item \textbf{Constructive Zero-Mathlib Lean~4.35.0 Suite (\code{lean/}):} Zero Mathlib, zero \code{sorry}, zero \code{admit}, zero \code{native\_decide}, zero \code{Nat.gcd} kernel reduction, zero warnings, and strictly constructive axioms \texttt{[propext, Quot.sound]} across all $26/26$ audited declarations (with $15/26$ numerical/geometry/conversion theorems using \textbf{zero axioms \texttt{[]}} and zero \texttt{Classical.choice}). Passes \code{lake build}, \code{lake env leanchecker --fresh} on \code{Solution}, \code{PalomarSolution}, \code{NonVacuity}, and \code{AdversarialTests}, isolated zero-import \code{PalomarChallenge.lean} compilation, official \code{Palomar Preflight} CI, and live \code{sorry} tamper rejection.
+\end{enumerate}
+
+\begin{remark}[Honest Verification Boundary and Epistemic Notice]
+This work is an unrefereed preprint (\textbf{not peer reviewed}). The constructive Lean~4.35.0 suite machine-checks the generalized $\sigma$-asymmetric carry-exclusion and nonzero marked-memory identities (Lemma~\ref{lem:carry}), quadratic concave integral bounds, signed $\chi$-midpoint identities, $x_*$-jump elimination, all $34$ rational geometry/marked-memory/chord/concavity inequalities, the $10$-term $\operatorname{atanh}$ conversion ($C_{4c} < 2.505332199$, $C_{\mathrm{nat}} < 2.085825875$), non-vacuity witnesses, and the $9$th-decimal sharpness refutation $\neg(C_{4c} < 2.505332198)$. The $67{,}915$-node exact rational witness, continuum breakpoint checks, and $19$-knot mark integrals are verified independently by two zero-shared-code zero-float pure-Python \texttt{Fraction} verifiers. As in \cite{gu2026,kawane2026b,donahue2026pr932}, the continuous Fubini/Lebesgue integral transfer and Green--Wolf random affine map transfer from $\mathbb{T}^d$ to $\{1,\dots,N\}$ are proved in prose (Propositions~\ref{prop:v3}--\ref{prop:chord_concav} and \cite[Sections~6--7]{gu2026}). \textbf{Erd\H{o}s Problem~\#142 remains open.}
+\end{remark}
+
+\begin{thebibliography}{12}
+\bibitem{behrend1946} F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+\bibitem{elkin2011} M.~Elkin, \emph{An improved construction of progression-free sets}, Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+\bibitem{greenwolf2010} B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, Additive Number Theory, Springer (2010), 141--144.
+\bibitem{ehps2024} C.~Elsholtz, Z.~Hunter, L.~Proske, and L.~Sauermann, \emph{Improving Behrend's construction}, \texttt{arXiv:2406.12290} (2024).
+\bibitem{elsholtzroth2026} C.~Elsholtz and M.~Roth, \emph{A tower of reducible sets and new lower bounds for three-term progression-free sets}, \texttt{arXiv:2611.40206} (2026).
+\bibitem{kawane2026dp1} R.~R.~Kawane, \emph{Depth-4 variable-slope notched towers and DP1 certification for the Behrend constant ($C_{4c} \le 2.5856858564$)}, Zenodo \texttt{doi:10.5281/zenodo.25133048} (2026).
+\bibitem{bendkule2026} S.~Bendkule, \emph{Depth-5 variable-slope notched tower and certified DP1 upper bound ($C_{4c} \le 2.5856851036$)}, \texttt{github.com/l4rp7/behrend-4c-depth5-dp1} (2026).
+\bibitem{lewis2026} Z.~J.~Lewis, \emph{Signed-displacement torus tower for Behrend's constant}, \texttt{github.com/ZachL111/erdos-142} (2026).
+\bibitem{gu2026} A.~Gu, \emph{Three-term progression-free sets keeping the state of the previous row}, \texttt{teorth/optimizationproblems} PR~\#840 (Dec 2026).
+\bibitem{donahue2026pr860} A.~S.~Donahue, \emph{Refined row-state memory certification for the Behrend constant ($C_{4c} < 2.505332615$)}, \texttt{teorth/optimizationproblems} PR~\#860 (Dec 2026).
+\bibitem{kawane2026b} R.~R.~Kawane, \emph{A $\sigma$-asymmetric marked previous-row construction and second-order memory reduction ($C_{4c} < 2.505332492$)}, Zenodo \texttt{doi:10.5281/zenodo.25235911}, \texttt{teorth/optimizationproblems} PR~\#865 (Dec 2026).
+\bibitem{donahue2026pr932} A.~S.~Donahue, \emph{Signed one-sided second-order memory and decoupled $\sigma$-asymmetric torus certification ($C_{4c} < 2.505332346$)}, Zenodo \texttt{doi:10.5281/zenodo.25266985}, \texttt{teorth/optimizationproblems} PR~\#932 (Dec 2026).
+\bibitem{tao4c} T.~Tao et al., \emph{Optimization Problems: Entry~4c (Behrend constant)}, \url{https://teorth.github.io/optimizationproblems/constants/4c.html}.
+\end{thebibliography}
+
+\end{document}

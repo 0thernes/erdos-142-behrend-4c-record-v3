@@ -1,0 +1,44 @@
+VERIFICATION RECEIPT — Entry 4c Behrend Constant Record V3 (C_4c < 2.505332199)
+Date: 2026-12-16 UTC
+Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
+Affiliation: Independent Researcher, Spokane, Washington, USA
+Repository: https://github.com/0thernes/erdos-142-behrend-4c-record-v3
+
+=== CERTIFIED RECORD ===
+lambda             = 580,518,449 / 1,000,000,000 = 0.580518449
+Lambda (aux)       = 5,805,184,498 / 10,000,000,000 = 0.5805184498 (Lambda - lambda = 8e-10)
+floor(10^12*G(T))  = 580,518,449,349 (min knot ratio = 1.000000000601 across all 19 knots)
+C_4c upper bound   < 2.505332198192 < 2.505332199 < 2.505332200 (9th-dec sharpness: ¬(C_4c < 2.505332198))
+C_nat upper bound  < 2.085825874087 < 2.085825875
+Grid & Parameters  : n = 73,728, j0 = 27,172, j1 = 31,050, pieces = 18, step = 37, q = 666,
+                     kappa = 7/1,000, d0 = 27/12,500, c0_m = -9/20,000 (h_m(t) = 2*c0_m*(1 - t/T))
+
+=== DUAL ZERO-FLOAT PYTHON FRACTION VERIFICATION ===
+1. verify.py --dump-witness witness_n73728.json --controls:
+   - Status: CERTIFIED (67.64s, pure stdlib fractions.Fraction, zero float)
+   - Ordinary nodes checked: 67,915 (ALL PASS)
+   - Mark knots checked: 19 (ALL PASS, floor(10^12*G(T)) = 580,518,449,349)
+   - Adversarial negative controls rejected: 8/8 (including C1 full rebuild at lam + 1e-9)
+   - witness_sha256: 273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc
+
+2. verify_independent.py --witness witness_n73728.json --controls:
+   - Status: BLIND_VERIFIED (10.84s, zero shared code, zero math, zero float, degree-5 Boole quadrature)
+   - witness_sha256: 273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc (BIT-IDENTICAL)
+   - floor(10^12*G(T)): 580,518,449,349 (BIT-IDENTICAL)
+   - Blind adversarial negative controls rejected: 8/8
+
+=== ZERO-MATHLIB CONSTRUCTIVE LEAN 4.35.0 AUDIT ===
+- Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib, zero sorry, zero admit, zero native_decide, zero warnings)
+- lake build: 17/17 jobs PASS (zero warnings)
+- lake env leanchecker --fresh Solution: EXIT 0
+- lake env leanchecker --fresh PalomarSolution: EXIT 0
+- lake env leanchecker --fresh NonVacuity: EXIT 0
+- lake env leanchecker --fresh AdversarialTests: EXIT 0
+- VerifyAxioms.lean: 26/26 declarations strictly within [propext, Quot.sound] (15/26 ZERO axioms []; ZERO Classical.choice)
+- Isolated zero-import PalomarChallenge.lean compile (LEAN_PATH=""): EXIT 0
+- Live sorry tamper test (-DwarningAsError=true): EXIT 1 (CLEANLY REJECTED)
+
+=== ARTIFACT SHA-256 ===
+PDF SHA-256   : 493cfbd9480cae7edb7220781f690b928191314d83fc9adc9c90400455a82694
+arXiv tarball : 3e64b1a8597d2fa076be91f1fec012d005a5914271b0e75ac2e6d6a902485037
+witness JSON  : 273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc

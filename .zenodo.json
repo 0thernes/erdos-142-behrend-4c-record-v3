@@ -1,0 +1,22 @@
+{
+  "title": "Nonzero Marked-State Memory, Localized Linear-Density Chi-Support, and Quadratic Concave Envelope Certification for the Behrend Constant (C_4c < 2.505332199)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Certifies C_4c <= sqrt(8*log2(10^9/580518449)) < 2.505332199 < 2.505332200 and C_nat < 2.085825875 for Entry 4c (Behrend constant for 3-AP-free sets) using nonzero marked-state memory h'(x,t') = sigma'*h_m(t'), exact localized linear-density chi-support eliminating the x_* upward jump, a quadratic concave slope envelope, and joint optimization at n = 73,728 (Lambda - lambda = 8e-10). Verified by dual zero-shared-code zero-float Python Fraction verifiers (16/16 adversarial controls rejected, witness SHA-256 273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc) and a zero-Mathlib constructive Lean 4.35.0 suite (26/26 declarations strictly in [propext, Quot.sound], zero Classical.choice, zero sorry, zero native_decide, Palomar Preflight compatible). Unrefereed preprint; AI assistance disclosed; Erdos Problem #142 remains open.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Erdos Problem 142",
+    "Behrend constant",
+    "three-term arithmetic progressions",
+    "torus tower",
+    "exact rational certification",
+    "Lean 4"
+  ]
+}

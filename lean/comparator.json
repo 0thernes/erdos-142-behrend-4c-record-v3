@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "Behrend4cV3.Palomar.target_asymmetric_lemma1_surplus",
+    "Behrend4cV3.Palomar.target_case1_case2_and_marked_memory_safety",
+    "Behrend4cV3.Palomar.target_carry_exclusion_and_height_gap",
+    "Behrend4cV3.Palomar.target_quadratic_signed_chi_and_xstar_elimination",
+    "Behrend4cV3.Palomar.target_world_record_beats_all_and_conversion",
+    "Behrend4cV3.Palomar.target_geometry_marked_memory_chord_and_concavity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Independent Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean-and-python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4.35.0 suite & run leanchecker --fresh + axiom audit + isolated Palomar check
+        working-directory: lean
+        run: |
+          lake build
+          lake env leanchecker --fresh Solution
+          lake env leanchecker --fresh PalomarSolution
+          lake env leanchecker --fresh NonVacuity
+          lake env leanchecker --fresh AdversarialTests
+          lake env lean VerifyAxioms.lean | tee axioms.log
+          if grep -E "Classical\.choice|sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.log; then
+            echo "FORBIDDEN AXIOM DETECTED!"
+            exit 1
+          fi
+          mkdir -p /tmp/palomar_iso
+          LEAN_PATH="" lean -o /tmp/palomar_iso/PalomarChallenge.olean PalomarChallenge.lean
+          rm -rf /tmp/palomar_iso
+          printf 'theorem fake : 1 = 2 := by sorry\n' > /tmp/Tamper.lean
+          if lean -DwarningAsError=true /tmp/Tamper.lean; then
+            echo "TAMPER CHECK FAILED TO REJECT SORRY!"
+            exit 1
+          fi
+          rm -f /tmp/Tamper.lean axioms.log
+
+      - name: Run dual zero-float Python Fraction verifiers + 16 adversarial controls
+        run: |
+          python3 -I -B verify.py --dump-witness /tmp/ci_witness.json --controls
+          python3 -I -B verify_independent.py --witness /tmp/ci_witness.json --expected-sha256 273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc --controls
+          rm -f /tmp/ci_witness.json

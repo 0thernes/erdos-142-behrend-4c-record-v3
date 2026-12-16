@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, certificate, or preprint, please cite it as below."
+type: software
+title: "Nonzero Marked-State Memory, Localized Linear-Density Chi-Support, and Quadratic Concave Envelope Certification for the Behrend Constant (C_4c < 2.505332199)"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/erdos-142-behrend-4c-record-v3"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "Behrend constant"
+  - "three-term arithmetic progressions"
+  - "torus tower"
+  - "exact rational certification"
+  - "Lean 4"

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: 'Nonzero Marked-State Memory, Localized Linear-Density Chi-Support, and Quadratic Concave Envelope Certification for the Behrend Constant (C_4c < 2.505332199)'
+  description: 'Constructive zero-Mathlib Lean 4.35.0 formalization of the generalized sigma-asymmetric carry-exclusion and nonzero marked-state memory lemmas (h_m(t) = 2*c0*(1 - t/T) >= -kappa*x_min), quadratic concave slope-envelope integration bounds, signed linear-density chi-midpoint identities, exact x_* upward-jump elimination, all 34 rational geometry/chord/concavity inequalities at n = 73,728 (Lambda - lambda = 8e-10), and exact 10-term atanh Taylor logarithm conversion certifying C_4c < 2.505332199 < 2.505332200 and C_nat < 2.085825875 for lambda = 580518449/1000000000. All 6 Palomar target theorems in PalomarSolution.lean (matched byte-for-byte against zero-import PalomarChallenge.lean) depend strictly on [propext, Quot.sound] with zero Classical.choice, zero sorry in proofs, and zero native_decide; paired with dual zero-shared-code zero-float Python Fraction verifiers (16/16 adversarial controls rejected).'
+  authors:
+  - Alexander Stephen Donahue
+  responsible_maintainers:
+  - Alexander Stephen Donahue
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 03B35
+  - 68V15
+sources:
+- title: 'Nonzero Marked-State Memory, Localized Linear-Density Chi-Support, and Quadratic Concave Envelope Certification for the Behrend Constant (C_4c < 2.505332199)'
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos-142-behrend-4c-record-v3
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Unrefereed preprint and constructive zero-Mathlib Lean 4.35.0 formalization; discrete carry-exclusion, marked-memory safety, quadratic signed reduction, geometry/chord/concavity, and log conversion are Lean-checked, 73,728-bin rational integration is dual zero-float Python Fraction-checked, and continuous Fubini/Green-Wolf steps are prose-checked as in [Gu2026].
+- title: 'Three-term progression-free sets keeping the state of the previous row'
+  authors:
+  - Alex Gu
+  id: https://github.com/FireflySentinel/optimization-constants-llm-experiment
+  type: other
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: '6 constructive zero-Mathlib Lean 4.35.0 Palomar target theorems (26 audited declarations strictly in [propext, Quot.sound], zero Classical.choice, zero sorry, zero native_decide) certifying C_4c < 2.505332199 and C_nat < 2.085825875. Continuous Fubini/Green-Wolf measure-theoretic transfer is prose-checked; Erdos Problem #142 remains open.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Quot.sound
+  main_results:
+  - declaration: Behrend4cV3.Palomar.target_asymmetric_lemma1_surplus
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Behrend4cV3.Palomar.target_case1_case2_and_marked_memory_safety
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Behrend4cV3.Palomar.target_carry_exclusion_and_height_gap
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Behrend4cV3.Palomar.target_quadratic_signed_chi_and_xstar_elimination
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Behrend4cV3.Palomar.target_world_record_beats_all_and_conversion
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Behrend4cV3.Palomar.target_geometry_marked_memory_chord_and_concavity
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed problem selection, verification boundaries, adversarial controls, and manuscript review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, dual zero-shared-code exact stdlib Python Fraction verifiers, Tectonic AMS-LaTeX.
+  notes: AI-assisted research and formalization under human direction; all 26 declarations strictly constructive [propext, Quot.sound] with zero sorry and zero custom axioms.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Verified via Lean 4.35.0, lake env leanchecker --fresh, isolated PalomarChallenge compile check, official Palomar Preflight CI, dual zero-shared-code Python Fraction verifiers (16/16 negative controls rejected), and clean-room Ubuntu GitHub Actions CI.
