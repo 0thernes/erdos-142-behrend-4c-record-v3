@@ -1,0 +1,534 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\llam}{\lambda}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sg}{\sigma}
+\setlength{\emergencystretch}{3em}
+\title{A single moving endpoint for the signed Behrend tower\\
+\large Continuous comparison and extraction from the v3 witness}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\
+\small ORCID 0009-0006-8168-9648}
+\date{17 December 2026 \quad Technical supplement 1.0 \quad Unrefereed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted argument for the integer implication proposed in the
+signed-memory v3 preprint. The two terminal branches cancel against their constant
+plateaux. In the marked variable this leaves one moving lower limit and two
+fixed limits. A uniform one-sided second derivative estimate proves the marked
+comparison without a detailed expansion of all moving interfaces. We specify
+the profiles on both sides of each discontinuity and provide an exact arithmetic
+replay. This is a written proof with computational inputs. Its formal algebra
+checks do not certify the entire analysis.
+\end{abstract}
+
+\begin{theorem}
+Let $r_3(N)$ be the maximum size of a subset of $\{1,\ldots,N\}$ with no
+nonconstant three-term arithmetic progression. For $\lambda=580518449/10^9$,
+\[
+ \limsup_{N\to\infty}\frac{\log_2(N/r_3(N))}{\sqrt{\log_2 N}}
+ \ \le\ \sqrt{8\log_2(1/\lambda)} < 2.505332198192.
+\]
+\end{theorem}
+This is a lower construction for $r_3$. The full asymptotic formula in
+Erd\H{o}s problem 142 remains open. We use the row-state construction of
+Gu~\cite{gu} with the signed parameters and piecewise ansatz of
+Donahue~\cite{v3}. The two corrections at \cite{v3} are included. The
+torus sets have positive volume and contain progressions. The exclusion of
+a particular carry, followed by sampling and deletion, gives the integer result.
+The strict decimal is an upper endpoint for this construction only.
+
+\section{The change of coordinates}
+Set $n=73728$, $a=4608/6793$, $B=2048/1725$, $g=B-2a$,
+$\beta=2a$, $r=1/(2\beta)$, $s_0=1/(2B)$, $T=37/3450$, $k=.007$.
+All terminating decimals denote rationals.
+Write $I=[-1/2,5/6]$, $J=[-1/3,2/3]$. An ordinary state has
+$t=0$, $x\in I$, $|h|\le k$, $\sg\in\{1,-2\}$, and $\delta=c=0$.
+A marked state has $0<t\le T$, $x\in J$, the same sign options, and
+\[
+ \delta=.00216(1-t/T),\quad c=-.00045(1-t/T),\quad h=2\sg c.
+\]
+The marked formula at $t=0$ will mean only its right limit.
+Use
+\[
+ b=B(1-3t)-6\delta,\quad z=bx-2\sg\delta,\quad
+ q=-g\sg t/2,\quad u=(z-gx)/2,\]
+\[
+ p=\max\{h/2,\min(u-1/4,(T-gx)/2)\}.
+\]
+At dimension one take $(1/6,1/2)$. In each earlier row represent the first
+coordinate by $w$ in $q+[-.01,.99)$, put $y=w-q$, and require
+$p<y<\min(3/4+p,1/2+u)$, excluding $y=1/2+p$. Put
+$t'=\max(0,\min(T,z-1/2))$ and take the following child, with $\tau$
+the all-half vector and $X$ the remaining coordinates.
+\[
+\begin{array}{c|c|c|c}
+ &\sg'&x'&X'\\\hline
+ y<1/2+p&1&gx+2y-1/3-t'&X\\
+ y>1/2+p&-2&-2gx+8/3-4y+2t'&\tau-2X
+\end{array}
+\]
+Take $h'=-k\sg'x$ if $t'=0$, otherwise $h'=2\sg' c(t')$.
+The root is $(x,t,\sg,h)=(0,0,1,0)$. These rules define Borel sets $K_d$.
+
+When $z\le1/2$ write
+\[
+ A=\max(gx+h,z-1/2)-1/3,\qquad U=2/3+z,\quad E=2/3-2z .
+\]
+The low and high intervals of $x'$ are $(A,\min(A+1,U))$ and
+$(\min(-2A,E),-2A)$ respectively. Indeed $2p=\max(h,z-gx-1/2)$ in this case.
+Here $1.14<b<1.2$, $-.17<g<-.16$.
+Ordinary $x\le s_0<.425$ and marked $x<.45$.
+Using $|h|\le.007$ and $.0018$ respectively gives
+$-5/12<A<-.24$, $U>.06$, $E\ge-1/3$.
+Thus both images lie in $I$ and $|h'|\le k$.
+For $z>1/2$, $x>.4$ and $p=(t'-gx)/2$.
+The two intervals both map onto the interior of $J$.
+Always $-.0035\le p<.08$, $|q|<.002$, so $-.006<w<.832$.
+
+Write $f_v(s)$ for the ordinary comparison function below, with memory $v$.
+It is identically one from $(1/2+T)/B<.44$ onward, extended by one beyond $I$.
+The child average for $z\le1/2$ is exactly
+\begin{equation}\label{row}
+ R(x,z,A)=\frac12\int_A^U f_{-kx}(s)\,\dd s
+          +\frac14\int_E^1(f_{2kx}(s)-1)\,\dd s .
+\end{equation}
+In fact both $A+1$ and $-2A$ are on the plateau. If $U\le A+1$, the
+high branch is empty and $E\ge-2A$. Otherwise
+$2(U-A-1)=-2A-E$, so extending the low integral adds precisely the removed
+high constant. The affine tail maps preserve Haar measure and the two weights
+are the reciprocals of the absolute row slopes. This cancellation also gives
+the oriented-integral identity
+\begin{equation}\label{move}
+ R(x,z,A_h)-R(x,z,A_0)=-\tfrac12\int_{A_0}^{A_h}f_{-kx}(s)\,\dd s .
+\end{equation}
+
+\section{Comparison functions and finite evidence}
+Use the data in \texttt{witness\_n73728.json} at \cite{v3}. Divide entries of
+\texttt{w\_ord} and \texttt{h\_knots} by $37000000000000000$.
+Let $W$ interpolate linearly at $-1/2+i/n$ for $0\le i\le67914$,
+and $H$ at $iT/18$ for $0\le i\le18$. For $s>s_0$ put
+$W(s)=H(\min(T,Bs-1/2))$, retaining the left value at $s_0$.
+Define
+\[
+ Y(s)=gs-1/3,\quad M(v)=1.0855-.4335v-1.9735v^2,\quad
+ L(v)=.267574-.151780v,\]
+\[
+ S(s)=\frac{W(Y(s))+ks L(Y(s))}{2\lambda},
+\]
+\[
+ Q_\pm(s)=\frac{M(Y(s))+\mathbf1_{\pm=+}kM'(Y(s))/3
+             +kL'\min(s,0)}{4\lambda}.
+\]
+Only use $S,Q_\pm$ for $s\in[-1/2,r]$. Set
+$D=[Y(r)-k,Y(-1/2)+k]$,
+$C=\max_{s\in D}Q_+(s)/(2\lambda)$ and $e=.000028$.
+For $h\ne0$ let $\nu=\operatorname{sign}h$, $d=\nu(s-r)$, $v=|h|$,
+$C_0=.21656$, $C_+=.4115$, $C_-=.4046$ and
+\[
+ \Psi(s,h)=\mathbf1_{0<d<v/\beta}
+ [C_0+\nu C_\nu(v+(B+g)d)](v-\beta d).
+\]
+Define $f_0=W$ and
+\[
+ f_h(s)=W(s)-\Psi(s,h)
+ -\mathbf1_{\{s<r\}\cup\{s=r,\ h>0\}}
+ \big[h S(s)+Q_\nu(s)h^2+ek|s|v+\mathbf1_{h<0} Ck^2s^2 v\big].
+\]
+For negative $h$ the strict cutoff is essential. The indicator term vanishes
+at $s=r$ in this case, as does the displacement of the lower endpoint.
+All such endpoint choices affect no child integral.
+
+For marked parents write $l_\sg=-b/3-2\sg\delta$,
+$x=(z+2\sg\delta)/b$ and let $R_\sg(t,z)$ denote \eqref{row} with this
+$x$ and the prescribed marked $A$. Use the marked profile
+\[
+ f(x,t,\sg,h)=
+ \begin{cases}
+ R_\sg(t,z)/\lambda,&z\le1/2,\\
+ H(\min(T,z-1/2)),&z>1/2.
+ \end{cases}
+\]
+When the next mark is positive, the integrals on $J$ weight the two signs by
+$1/2,1/4$. Their sum at mark $t$ is
+\begin{equation}\label{G}
+ G(t)=\frac34\sum_{\sg=1,-2}\omega_\sg
+ \left[\frac{I_\sg(t)}{\lambda b}
+ +\frac23-\frac{1/2+2\sg\delta}{b}
+ +\frac{\int_0^T H(v)\,\dd v-T}{b}\right],
+ \quad I_\sg=\int_{l_\sg}^{1/2}R_\sg(t,z)\,\dd z ,
+\end{equation}
+where $\omega_1=2/3,\ \omega_{-2}=1/3$. This follows by changing variables
+from $x$ to $z$ and using $(1/2+T+2\sg\delta)/b<2/3$.
+The formula at zero is the marked right limit only.
+\subsection{Exact checks used below}
+The companion \texttt{cancel.py} verifies the following inequalities on
+rational inputs. Here $P(x)=R(x,Bx,A_0)$ denotes the ordinary zero-memory row,
+$A_r=Y(r)$, $\rho$ bounds $|S-L|$ on $D$, and
+$S_*=\sup_{[A_r-k,A_r+k]}S$.
+\begin{enumerate}
+\item $3/20\le W,H\le1$, $H(T)=1$, $W\ge4/5$ from $1/4$ onward,
+$0\le H(0)-W(s_0)\le.00004$, $0\le H'\le1/64$, and
+$|W'|\le1.08$ cellwise. On $[-.42,-.24]$, $0\le W'\le1.08$ and
+$W\le.41$. On $D$, $W'\le M$, and
+\[
+ 0<C<1/2,\qquad \rho+ek|\min D|+Ck^2(\min D)^2\le 2\lambda e.
+\]
+\item On $[A_r,A_r+k]$ one has $W'\le4\lambda C_+$, and on
+$[A_r-k,A_r]$, $W'\ge4\lambda C_-$.
+Also
+\[
+ W(A_r)+k(r+k/\beta)S_*\le2\lambda C_0,\qquad
+ S(r)+ekr\le C_0,\quad Q_+(r)\le C_+ .
+\]
+For $x_D=(2/3-r)/(2B)$, $v_D=2kx_D$, one has
+$\frac B2 v_D[C_0-S(r)+(C_+-Q_+(r))v_D]\le10^{-6}$.
+The cells containing $x_D$ and $x_U=(s_0-2/3)/B$ differ and their
+endpoint values of $W$ are at least $3/4$ and $2/5$, respectively.
+\item At all 67,915 ordinary nodes,
+$P(x)\ge(\lambda+8\cdot10^{-10}) W(x)$.
+At all 19 marked knots, $G(t)\ge\lambda H(t)$.
+\end{enumerate}
+For clarity, $M$ is increasing on $D$, so each left cell endpoint suffices
+for the slope comparison. Between preimages of grid points under $Y$, $S$ is
+an affine function plus a quadratic with coefficient $kL'g/(2\lambda)$.
+Thus adding $|kL'g|/(8\lambda(gn)^2)$ to the largest endpoint error suffices.
+The maximum defining $C$ uses a concave quadratic on a negative interval.
+
+For the integral checks take successive primitives $P_0,P_1,P_2$ of
+$W$ with lower anchor $-1/2$. Integrate the first affine segment from its
+left value, then use the prior endpoint values as constants on the next
+segment, including at the jump. The only non-polynomial parts of
+\eqref{row}, with $A,U,E$ fixed, are
+\begin{align*}
+ &\frac{2(P_0(U)-P_0(A))+P_0(1)-P_0(E)+E-1}4\\
+ &\quad+\frac{kx}{4\lambda g}
+ \big[P_0(Y(\min(U,r)))-P_0(Y(A))
+     +P_0(Y(\min(E,r)))-P_0(Y(r))\big].
+\end{align*}
+For fixed marked $t$, integrate these terms in $x$ from $-1/3$ to
+$(1/2+2\sg\delta)/b$. On affine arguments use $P_1$ for averages
+and integration by parts with $P_2$ for the $x$-weighted averages.
+The remaining terms are polynomials of degree at most five after splitting
+at $x=0$, the switch of $A$, $E=0$, $U=r$, $E=r$,
+$U=r-kx/\beta$, and $E=r+2kx/\beta$.
+Indeed $A<0<U$, the constant terminal $1$ exceeds every correction support,
+and for $x<0$ the high correction and for $x>0$ the low partial-tail
+transition are absent. Integrating a quadratic in $s$ multiplied by $x^2$
+produces degree at most five. The code applies the closed weights
+$(7,32,12,32,7)/90$ at four equal subdivisions. Its extra mode checks
+a distinct seven-point formula as well. Every value here uses exact fractions.
+
+\section{The signed lower-end comparison}
+First $0<S<.4$, $|S'|<.17$, $0<Q_\pm<.55$, $|Q_\pm'|<.2$
+on their range by the displayed formulas, $Y(s)\in D$ and the slope
+bounds. For example $|S'|\le(.17\cdot1.08+.007(.34+.5\cdot.152\cdot.17))/(2\lambda)$.
+These bounds give $|f_h-W|<.005$.
+We prove
+\[
+ R(x,Bx,A_h)-P(x)\ \ge\ \lambda(f_h(x)-W(x)),
+ \qquad -1/2\le x\le s_0 .
+\]
+For $x\le r$ first integrate from $Y=Y(x)$ to $Y+h$, ignoring clipping.
+Throughout that segment $s\in D$. The child obeys
+\[
+ W(s)+kx L(s)-2\lambda e k|x|-2\lambda C k^2x^2
+ \le f_{-kx}(s)\le W(s)+kx L(s)+2\lambda e k|x|.
+\]
+Indeed $Q_-\le Q_+\le 2\lambda C$ there. The two smaller normalized
+penalties are bounded by $ek|\min D|$ and $Ck^2(\min D)^2$ after dividing
+by $k|x|$ when $x\ne0$.
+Integrating $W'\le M$ twice gives
+\[
+ \int_Y^{Y+h}(W(s)-W(Y))\,\dd s
+ \le M(Y)h^2/2+M'(Y)h^3/6-1.9735h^4/12.
+\]
+The kernel is nonnegative for either orientation. For $h<0$ drop the two
+last terms, and for $h>0$ bound $h^3\le kh^2$. The integral of $kxL(s)$
+is $kxL(Y)h+kxL'h^2/2$, whose quadratic coefficient is bounded above by
+$kL'\min(x,0)/2$. Dividing by $2\lambda$ gives at most the full
+indicator loss in $f_h(x)$, using the lower child bound for $h<0$.
+
+The extra forward segment has length $v-\beta d$ exactly when
+$0<d<v/\beta$. For $x=r+d$ and $h=v$ it runs from $A_r+Bd$ to
+$A_r+gd+v$. For $x=r-d$ and $h=-v$ it runs from $A_r-gd-v$ to
+$A_r-Bd$. The first case starts directly at $A_0$.
+Both segments lie in the stated one-sided slope ranges. There $x>0$ and
+$f_{-kx}(s)\le W(s)+kxS_*$. The mean displacement from $A_r$ equals
+$\nu(v+(B+g)d)/2$. Using the correct one-sided slope gives an extra cost
+at most $\Psi(x,h)$ after division by $2\lambda$.
+For $x=r,\ h<0$ the endpoint does not move and $f_h(r)=W(r)$.
+For $x>r$ outside the positive extra segment it also does not move.
+This proves the comparison by \eqref{move}.
+
+\section{Between the ordinary nodes}
+Except for the fixed jumps $s=r,s_0$, the relevant smooth pieces satisfy
+\begin{equation}\label{der}
+ |(f_v)_s|\le1.5,\qquad |\partial_v f_v|\le.4,\qquad
+ \partial_{vv} f_v\le 1.
+\end{equation}
+Here the memory variable $v$ is signed. On $[-.42,-.24]$ also
+$0<f_v\le.42$ and $(f_v)_s\ge0$.
+For the last assertion use the finite slope check
+$W'\ge.9$ on that interval, as checked in the companion code.
+To see \eqref{der}, the derivatives of the active $\Psi$ in space and memory
+are bounded in absolute value by $.31$ and $.23$, respectively, by its
+two factors. Its spatial bound adds to $1.08+.007\cdot.17+
+.007^2\cdot.2+ek^2+Ck^3$. Its memory derivative can coexist with the
+$S$ term only at negative memory, where the memory derivative of
+$-\Psi$ is nonnegative and hence cancels part of $-S$.
+For the other terms use $W(Y)\le.41$, so $S<.36$, and the bounds
+on $Q_\pm,C$. For the second memory derivative, the largest positive
+contribution is $2C_-<1$. The memory derivative has only downward
+jumps at the start of a localized loss, and at zero due to the absolute
+values. At $s=r$ the strict convention gives the same direction.
+These statements concern the memory variable for fixed $s$.
+
+On a smooth piece, the second derivative of $P$ receives endpoint
+terms of the form $\pm f_s y'^2$, mixed terms
+$\pm 2 f_v' v' y'$ (prime on $f$ here means memory derivative), and
+integrals of $\partial_{vv} f_v\,v'^2$. Each carries its branch weight.
+Downward jumps of the memory derivative only lower the upper bound.
+The length bounds for the low and high integrals are $1.6,1.34$,
+respectively, counting an oriented high interval above one as zero.
+Thus
+\[
+ P''\le 1.5\big(1.2^2+2.4^2/4\big)
+ +.8\big(1.2k+2.4(2k)/4\big)
+ +.8 k^2+.335(2k)^2<5 .
+\]
+The switch of the lower endpoint $A$ gives a downward derivative jump
+since its slope increases. A crossing of $s_0$ by $U$ gives an upward
+jump of at most $B(.00004)/2<.00003$. A descending $E$ crossing $s_0$
+gives a downward jump. At $s=r$ both moving limits cross with positive
+child memory, $U$ for $x<0$ and $E$ for $x>0$. The left minus right
+value of $f_v$ at that seam is
+\[
+ v(C_0-S(r)-ekr)+v^2(C_+-Q_+(r))\ge0 .
+\]
+Consequently $U$ contributes a downward jump and $E$ an upward jump
+of at most $10^{-6}$ by the finite test. No other upward jumps occur.
+Indeed a moving localized support edge is continuous in the profile value.
+Splitting the integrals at the finitely many interfaces gives piecewise
+smooth functions. Terms from a continuous value cancel when differentiating
+once. At the next derivative a jump in the memory derivative contributes
+with nonpositive sign, as is also seen by integrating the distributional
+inequality $\partial_{vv} f_v\le1$ against positive measure at fixed $s$.
+The two spatial jumps are at fixed $s$ and were counted separately.
+
+On a cell of width $1/n$ the graph lies above its chord minus
+$5/(8n^2)+J/(4n)$, where $J$ is the sum of upward derivative jumps
+in the cell. Subtract $5x^2/2$ and the corresponding positive hinges
+$J_i(x-x_i)_+$ to get a concave function. The maximum chord error
+of a unit hinge is at most $1/(4n)$.
+For $J=0,.00003,.000001$ the stated loss is respectively at most
+$8\cdot10^{-10}$ times $.15,.4,.75$. Hence $P\ge\lambda W$ on
+the entire ordinary region.
+
+\section{Between the marked knots}
+For this step the crucial point is to hold $z$ fixed. Then the upper
+low endpoint $U$ and the lower high endpoint $E$ do not move. Write
+dots for these time derivatives and $K_1=1.05,\ K_{-2}=1.65$.
+From $-.334<x\le.45$, $|b'|<2.36$, $|\delta'|<.202$,
+$|c'|<.042$, $b>1.14$,
+\[
+ \dot x=(2\sg\delta'-b'x)/b,\qquad
+ |\dot x|\le K_\sg,\qquad |\ddot x|\le4.15K_\sg.
+\]
+For the positive sign, the numerator at the lower endpoint has magnitude
+at most $.404+2.36/3$, and at the upper endpoint is bounded above
+by $2.36\cdot.45$. For the negative sign use $.808+2.36\cdot.45$.
+On either smooth part $|\dot A|\le.17K_\sg+.084|\sg|\le.45$,
+$|\ddot A|\le.17\cdot4.15K_\sg$.
+At a switch of the maximum in $A$, $\dot A$ can only jump upward,
+hence the time derivative of $R_\sg$ can only jump downward there.
+Applying \eqref{der} at fixed $z$ and using $(f_v)_s\ge0$ at $A$ gives
+\begin{align*}
+ \partial_{tt}R_\sg
+ &\le 2.14 k^2 K_\sg^2+
+ (.004116+.21\cdot.17)4.15 K_\sg+.4 k K_\sg\cdot.45
+ \ \le .17 K_\sg .
+\end{align*}
+Here $2.14=.5(1.6)+.25(1.34)4$ and
+$.004116=.4k(.5(1.6)+.25(1.34)2)$. These come from the two
+integrand chain rules. The term in $\dot A^2$ is nonpositive.
+The last term is the mixed derivative from the moving boundary.
+The same estimate holds distributionally by the downward-jump argument
+above, now with $U,E$ fixed.
+
+We must also track the moving boundary $l_\sg$. There $x=-1/3$,
+$A=Y(x)+2\sg c$, $U>1/4$, $U<.30$, $E>1$, and
+\[
+ |\partial_t R_\sg|\le .004116K_\sg+.21(.17K_\sg+.084|\sg|)
+ \le\begin{cases}.061&\sg=1,\\ .103&\sg=-2.\end{cases}
+\]
+Furthermore $\partial_z A=g/b<0$ at fixed $t$ there, and
+$\partial_z x=1/b$. Consequently
+$\partial_z R_\sg\ge.795/2-.004116/1.14>.39$.
+We have $1.18<l_1'=B<1.19$, $|l_{-2}'|=|B-6(.00216)/T|<.03$,
+$l_\sg''=0$ and $1/2-l_\sg<.9$.
+Leibniz's rule now bounds the weighted second derivative by
+\begin{align*}
+ \sum_\sg\omega_\sg I_\sg''
+ &\le\sum_\sg\omega_\sg\left[
+ .9\cdot.17 K_\sg-2l_\sg' \partial_t R_\sg(t,l_\sg)
+ -(l_\sg')^2\partial_z R_\sg(t,l_\sg)\right]\\
+ &\le .9\cdot.17\cdot1.25+
+ \tfrac23(2\cdot1.19\cdot.061+ .03\cdot.103)
+ -\tfrac23\cdot.39\cdot1.18^2 < -.06 .
+\end{align*}
+One can justify this formula by using a small neighborhood of the lower
+boundary, where the row is continuously differentiable, and integrating
+the fixed-$z$ distributional inequality in the interior. Equivalently, test
+with a nonnegative smooth compactly supported function of $t$, integrate
+by parts at each fixed $z$ on $z\ge l_\sg(t)$, and collect the boundary
+terms. The lower edge is affine and nonconstant for either sign.
+The formula includes nonpositive contributions at interior kinks.
+
+On a linear piece of $H$, the second derivative of
+$\Phi=b(G-\lambda H)$ is therefore at most
+\[
+ -\frac{3\cdot .06}{4\lambda} +2\lambda\frac{2.36}{64}<0.
+\]
+Indeed the non-integral terms of $bG$ are affine, and
+$0\le H'\le1/64$. Continuity up to the marked endpoints and the knot
+checks imply $G\ge\lambda H$ throughout the marked interval.
+
+
+\section{Volume, carries and compact trimming}
+Write $\mathcal L$ for taking the integral of a child profile over a
+permitted row, using the two branch Jacobians above, and $V_d$ for volume.
+The preceding comparisons give $\mathcal L f\ge\lambda f$ pointwise.
+For an unmarked parent with $z\le1/2$ use the signed comparison and the
+ordinary chord argument. For a marked parent with $z\le1/2$ use the definition
+of its profile. When $z>1/2$ the parent profile is $H(t')$ and
+$\mathcal L f=G(t')$ for either parent type. The profiles are bounded
+and nonnegative, and $f(0,0,1,0)=W(0)>0$. Since $V_1=1/3$ and
+$V_{d+1}=\mathcal L V_d$, Fubini and positivity give
+\[
+ V_d(0,0,1,0)\ge\frac{W(0)}{3\sup f}\lambda^{d-1}.
+\]
+
+Here are the details of the version of Gu's geometric step that we use.
+Set $Z=x+\sg t$. The low and high child $Z'$ are
+$gZ+2w-1/3$ and $-2gZ+8/3-4w$. Also
+\[
+ (B-g)Z-2(q+u)=(Bt+2\delta)(\sg+3x).
+\]
+Suppose three states have $\sum Z=0$, $\sum h\ge0$ and either a common mark
+with signs $(1,1,-2)$ in some order or $\sg t=t$ in all three rows.
+Then $\sum q\ge0$, $\sum(q+u)\le0$, and $\sum x\le0$.
+For the common mark the surpluses cancel. In the other case the surpluses are
+nonnegative since $x\ge-1/3$ at a positive mark.
+We claim the corresponding three torus points cannot sum to $\tau$.
+The final row excludes this because the representative sum lies strictly
+between $1/2$ and $3/2$. Earlier the sum is strictly between $0$ and $3/2$,
+so would have to equal $1/2$, forcing $\sum y\le1/2$.
+All three rows must be low, since $\sum p\ge0$. Then $\sum Z'=0$ and
+$h'\ge-kx$ in each row, including positive outgoing marks since
+$x>.4$ there and $2c(t')\ge-.0009$. Thus $\sum h'\ge0$ and the unchanged
+tails contradict induction.
+
+Now take a torus midpoint triple $X+Z_1=2Y_1$ at a single state.
+A representative carry $w_X+w_{Z_1}-2w_{Y_1}=-1$ would put the middle
+point high and both endpoints low, by the strict row bounds.
+The transformed tails would sum to $\tau$, the three child $Z'$ sum to zero,
+and the child memories sum to zero since the mark is common and the signs
+sum to zero. This contradicts the claim. In the final row the interval
+length alone excludes such a carry.
+
+Fix $d$. Trim the root set by a margin $\epsilon>0$ from both row endpoints,
+the branch seam, the final interval endpoints, and in nonfinal rows from
+$z=1/2$. Denote the trimmed set by $D_\epsilon$. The volume tends to
+the untrimmed volume as $\epsilon\downarrow0$. Indeed every seam has null
+preimage. For the mark seam, the root is away from it. At each later row
+the previous coordinate varies the new $x$ affinely with nonzero slope
+on a branch, holding the new mark and sign fixed. The torus maps on
+successive coordinates are nonzero integer multiples plus translations.
+After fixing branches and sides of the mark seams, the trimmed
+representatives and states belong to compact sets given by closed recursive
+relations on bounded intervals. The separation at the mark seam ensures
+that positive marks stay apart from zero. The representatives are away
+from the ends of their chosen fundamental interval.
+
+For a midpoint triple of trimmed points let
+$D_i=w_i(X)^2+w_i(Z_1)^2-2w_i(Y_1)^2$. Call a row regular when the
+representatives satisfy the real midpoint equation and all three points
+use the same branch, with no branch requirement at the final row.
+Then $D_i=(w_i(X)-w_i(Z_1))^2/2$. Up to the first irregular row
+the tail midpoint equations persist by affinity. If every earlier
+$D_i=0$, those earlier representatives coincide and the states at this
+first irregular row agree. The carry there can be only $0$ or $1$ by
+the common interval length and the carry exclusion. A zero carry and
+differing branches give distinct endpoints. A unit carry adds
+$2w_i(Y_1)+1/2>0$ to the squared-difference expression. Hence the
+maximum $D_i$ up through the first irregular row is positive. There
+are finitely many choices of histories and integer carries up to that
+row. Compactness for each gives a uniform positive lower bound $c_*$ for
+this maximum if any irregular triples occur.
+
+Choose $0<\rho_*<1$ with $2\rho_* /(1-\rho_*)<c_*$, using any $c_*>0$
+if no irregular triple occurs. Put
+$F(X)=\sum_{i=1}^d\rho_*^{i-1} w_i(X)^2$ for $X\in D_\epsilon$.
+For a fixed retained midpoint $Y_1\in D_\epsilon$ and a step $H_1\in\T^d$
+such that $Y_1\pm H_1\in D_\epsilon$, the gap
+$D=F(Y_1-H_1)+F(Y_1+H_1)-2F(Y_1)$ is nonnegative, and is at least
+$\rho_*^{d-1}(c_*-2\rho_* /(1-\rho_*))$ for irregular triples, since
+each later $D_i\ge-2$. For regular triples with $D\le v$ the absolute
+representative differences are at most $\sqrt{2v/\rho_*^{d-1}}$.
+Given this retained $Y_1$, each such difference is congruent to
+$-2(-2)^{e_i}(H_1)_i$, where $e_i$ counts earlier high branches of $Y_1$.
+Consequently, for some $C_d\ge1$ depending on the trim, uniformly for
+every $Y_1\in D_\epsilon$ and every $v>0$,
+\[
+ \left|\{H_1:Y_1\pm H_1\in D_\epsilon,\ D\le v\}\right|
+ \le C_d v^{d/2}.
+\]
+Use Haar preservation in each coordinate below the irregular threshold,
+then enlarge $C_d$ for larger $v$.
+
+\section{Passage to integer intervals}
+Put $\mu=|D_\epsilon|>0$. Sample $m\mapsto m\theta+\xi$ on
+$\T^{dj}$ with independent Haar $\theta,\xi$, retaining images in
+$D_\epsilon^j$. Sort by the sum of the $j$ heights into intervals of width
+$\eta=(2C_d)^{-2/d} N^{-2/(dj)}/2$.
+The expected retained count is $N\mu^j$. For a nonconstant integer
+progression the image midpoint is independent of its random step, and
+both are Haar. If all three points land in one layer each of the $j$
+nonnegative gaps is at most $2\eta$. Thus the probability is at most
+$\mu^j[C_d(2\eta)^{d/2}]^j=\mu^j 2^{-j}/N$.
+There are at most $N^2$ progressions. Some sample therefore leaves at
+least $N\mu^j/2$ points after deleting one from each monochromatic
+progression. The largest layer gives
+\[
+ r_3(N)\ge\frac{N\mu^j}{2(1+j\sup F/\eta)} .
+\]
+Taking $j$ nearest to $\sqrt{2\log_2 N/(d\log_2(1/\mu))}$ and sending
+$N$ to infinity bounds the limsup by $\sqrt{8\log_2(1/\mu)/d}$.
+Send $\epsilon$ to zero for each fixed $d$, then $d$ to infinity using
+the volume lower bound. This proves the theorem. The final decimal
+uses the first 24 odd powers of $(x-1)/(x+1)$ in the inverse hyperbolic
+tangent expansion of $\log x$, bounding its tail by the geometric series
+with denominator $49$, for $x=1/\lambda,2$.
+
+\section*{Scope and replay}
+This supplement replaces the off-grid comparison and makes the marked
+profile and tail actions explicit. It retains the signed v3 parameters
+and witness. The fixed-rate conversion cannot give a lower bound on the
+optimal constant. Run \texttt{cancel.py WITNESS --extra} for the finite
+tests. \texttt{Curvature.lean} verifies algebraic implications using
+the stated component bounds. The analytic estimates, geometric induction,
+Haar integration and sampling are written arguments subject to review.
+\begin{thebibliography}{9}
+\bibitem{gu} A. Gu, \emph{Three-term progression-free sets keeping the state
+of the previous row}, 14 December 2026,
+\href{https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant/PROOF.md}{construction and sampling proof}.
+\bibitem{v3} A. S. Donahue, \emph{Signed-memory Behrend construction v3},
+\href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/785182aff1b6a3ab93450a113e1a50b3d26dbe70}{source, data and both corrections}, 16--17 December 2026.
+\end{thebibliography}
+\end{document}

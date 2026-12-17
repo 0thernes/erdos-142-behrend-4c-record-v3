@@ -1,0 +1,63 @@
+{
+  "file": "Transfer.pdf",
+  "sha256": "7f93f814b78c261baaf5ef4988c98e66b3cbaea148dc025b10acf4aa136cc89e",
+  "pages": [
+    {
+      "page": 1,
+      "words": 420,
+      "left": 71.99978637695312,
+      "right": 540.0108032226562,
+      "page_width": 612.0
+    },
+    {
+      "page": 2,
+      "words": 508,
+      "left": 71.99966430664062,
+      "right": 540.010986328125,
+      "page_width": 612.0
+    },
+    {
+      "page": 3,
+      "words": 474,
+      "left": 71.99990844726562,
+      "right": 540.0108642578125,
+      "page_width": 612.0
+    },
+    {
+      "page": 4,
+      "words": 541,
+      "left": 71.99960327148438,
+      "right": 540.01025390625,
+      "page_width": 612.0
+    },
+    {
+      "page": 5,
+      "words": 626,
+      "left": 71.99966430664062,
+      "right": 540.0105590820312,
+      "page_width": 612.0
+    },
+    {
+      "page": 6,
+      "words": 539,
+      "left": 71.99981689453125,
+      "right": 540.010986328125,
+      "page_width": 612.0
+    },
+    {
+      "page": 7,
+      "words": 736,
+      "left": 71.9996337890625,
+      "right": 540.0108032226562,
+      "page_width": 612.0
+    },
+    {
+      "page": 8,
+      "words": 331,
+      "left": 71.99993896484375,
+      "right": 540.0108642578125,
+      "page_width": 612.0
+    }
+  ],
+  "retained_midpoint": true
+}

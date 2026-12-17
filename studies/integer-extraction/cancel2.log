@@ -1,0 +1,5 @@
+Witness 273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc
+PASS negative band, slopes, proxy, signed losses and jumps
+PASS 67915 ordinary rows, minimum scaled slack floor(10^18 slack) 235 at 8
+PASS 19 mark knots, minimum scaled slack floor(10^18 slack) 349362904 at 18
+PASS exact logarithmic conversions

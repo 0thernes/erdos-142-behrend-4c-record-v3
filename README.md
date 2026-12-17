@@ -1,5 +1,7 @@
 # Behrend 4c v3 · Signed memory, cutoff and proxy corrections
 
+**Integer extraction · study 1.0.0.** The [new technical supplement](studies/integer-extraction/README.md) gives a [written argument](studies/integer-extraction/Transfer.pdf) for the corrected signed v3 witness through the integer bound $C_{4c}<2.505332198192$. An exact verifier checks the finite inputs, and Lean checks ten algebraic implications. The continuous comparison, geometric argument and sampling step remain under [review](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/issues/1). The earlier reports below retain their original scope.
+
 **Depth-three carry test.** Both extremizers of the paired relaxation fail the [adjacent-window carry test](studies/carry-test/README.md). The resulting upper volume rate is about 0.645285 for the specified stationary model. This bound is independent of the selector. It gives no upper bound on progression-free sets in general.
 
 **Paired windows.** The [sharp bound and two-state examples](studies/paired-windows/README.md) locate the exact tolerance at which a relaxed model first permits a volume rate of 1/sqrt(2). The example at that threshold violates the original selector cancellation. The coefficient 2 for integers remains open.

@@ -1,0 +1,14 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 source SHA-256 929304070f2309e740fc780b22e28a55781203e1ef9f12cf3090d2541ab15457
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'SignedTransfer.plateau_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransfer.move_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransfer.signed_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransfer.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransfer.ordinary_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransfer.point_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransfer.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransfer.marked_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransfer.carry_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedTransfer.height_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS 10 algebraic implications and their dependencies
