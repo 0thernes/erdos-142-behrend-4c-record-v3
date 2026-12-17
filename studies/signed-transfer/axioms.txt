@@ -1,0 +1,4 @@
+'Transfer.alteration' depends on axioms: [propext, Quot.sound]
+'Transfer.free_layer' depends on axioms: [propext, Quot.sound]
+'Transfer.largest' depends on axioms: [propext, Quot.sound]
+'Transfer.extraction' depends on axioms: [propext, Quot.sound]
