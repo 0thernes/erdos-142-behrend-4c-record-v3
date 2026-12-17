@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lw}{\lambda_{\rm L}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Reflection bounds for two restricted models\\of progression-free constructions}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A reflection at a coordinate maximum bounds the size of endpoint sets
+supported by separable functions over odd alphabets. On a torus, reflection
+at a slice maximum gives a bound for a parity lift with at most one high
+coordinate. Exact finite inequalities improve the latter bound to a volume
+rate below $0.584$ in every dimension. These restrictions leave general
+Behrend constructions and Erd\H{o}s problem 142 open.
+\end{abstract}
+
+\par\smallskip\noindent{\small\textbf{MSC 2020.} 11B25, 11B30, 05D05.}
+\section{Introduction and preliminaries}
+We study how restrictions on the height separating midpoint triples limit the volume available in a Behrend construction. In the first model the midpoint may be outside the selected set. In the second it must be inside the set and preserve a folded sum.
+\subsection{A sharp finite bound}
+Write $m=2n+1$, $G=(\Z/m\Z)^d$ and $d\ge1$. A midpoint satisfies
+$2y=x+z$ in $G$. Let $S_j(x)=\sum_i h_{ji}(x_i)$ be real functions.
+\begin{theorem}
+Let $A\subseteq G$. Either of the following hypotheses implies
+$|A|\le K(n+1)^d$.
+\begin{enumerate}
+\item Boxes $B_j=\prod_i B_{ji}$, $1\le j\le K$, cover $A$. Each
+distinct $x,z\in A\cap B_j$ with midpoint $y\in B_j$ satisfies
+$2S_j(y)<S_j(x)+S_j(z)$.
+\item A function $H$ on $G$ dominates every $S_j$, and each $x\in A$
+has $H(x)=S_j(x)$ for some $j$. For every distinct $x,z\in A$ the
+midpoint satisfies $2H(y)<H(x)+H(z)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In a nonempty box choose $a_i$ maximizing $h_{ji}$ over $B_{ji}$.
+Fold each coordinate about $a_i$ by taking the smaller of the two
+nonnegative residues $\pm(x_i-a_i)$ modulo $m$. If two endpoints
+have equal codes, each pair of coordinates coincides or sums to $2a_i$
+modulo $m$. Their midpoint thus uses the common coordinate in the first
+case and $a_i$ otherwise. It belongs to the box and satisfies
+$2S_j(y)\ge S_j(x)+S_j(z)$. Consequently the code is injective
+on the selected endpoints, with at most $(n+1)^d$ values.
+In the second case use the whole group as the box and the contact set
+of $S_j$ inside $A$ as the selected endpoints. Strictness descends to
+$S_j$ by domination at the midpoint and equality at both ends.
+Sum the bounds over $j$.
+\end{proof}
+
+For $K=1$, take $A=\{0,\ldots,n\}^d$ and $H=\sum_i h(x_i)$
+with $h(t)=t^2$ on $[0,n]$ and $-1$ on the remaining residues.
+Even endpoint sums give ordinary midpoints, and odd sums give
+midpoints outside $[0,n]$. Strictness holds in every differing
+coordinate, proving sharpness. The midpoint in the theorem need not
+belong to $A$. Testing only triples inside $A$ would lose this argument.
+
+In the fixed-$d$ limit $m\to\infty$, the rate
+$\limsup (|A|/m^d)^{1/d}$ is at most $K^{1/d}/2$ for a fixed
+label budget. Reaching $1/\sqrt2$ thus needs $K\ge\lceil2^{d/2}\rceil$.
+For comparison use $\Lw=58051852769/10^{11}$ from Lewis~\cite{Lewis}.
+At $d=32$ the necessary label counts are $65536$ for the target
+and $119$ to exceed $\Lw$. The latter requires $K>(2\Lw)^{32}$.
+
+\section{A parity lift on the torus}
+Use normalized Haar measure on $\T^d=(\R/\Z)^d$. For $x_i\in[0,1)$
+write $2x_i=b_i+t_i$ with $b_i\in\{0,1\}$ and $0\le t_i<1$.
+Call coordinate $i$ high if $t_i\ge1/2$. Restrict to a single parity
+of $\sum_i b_i$ and to at most one high coordinate. For a progression
+$x,z$ with midpoint $y$ the integers
+$c_i=2t_i(y)-t_i(x)-t_i(z)$ belong to $\{-1,0,1\}$ and sum to
+an even number by parity. A positive carry requires a high coordinate
+at $y$, so $\sum c_i\le0$. This motivates imposing a strict height
+test when the folded sums are equal.
+
+\begin{theorem}
+Let $A$ be a measurable subset of this parity lift carrying a measurable
+real height $H$. Require $2H(y)<H(x)+H(z)$ for every $x,y,z\in A$
+with $x\ne z$, $2y=x+z$ on the torus and
+$\sum_i t_i(x)=\sum_i t_i(y)=\sum_i t_i(z)$.
+Then $\mu(A)^{1/d}<0.584$. With exactly one high coordinate the
+bound improves to $0.575$. With at most one high coordinate the rate
+is strictly below $\Lw$ unless $d=5$ or $6$.
+\end{theorem}
+\begin{proof}
+It suffices to bound compact subsets away from the coordinate cuts
+on which $H$ is continuous. Such sets approximate the measure from
+below by regularity and Lusin's theorem. All estimates below are
+non-strict upper bounds strictly smaller than their stated targets.
+For $d=1$ the respective ambient lengths are $1/2$ and $1/4$.
+Assume $d\ge2$ and put $v_i=2t_i$.
+Fix coordinates other than $i,j$, all low, and fix $s=v_i+v_j$.
+The parity fixes $b_i+b_j$ modulo two. Hence $x_i+x_j$ is fixed
+modulo one. The slice embeds in a circle via $x_i$.
+At any point $a$ of maximum height the reflection
+$x_i\mapsto 2a_i-x_i$ can meet the slice only at its two possible
+fixed points. Otherwise both reflected endpoints have height at
+most $H(a)$, contradicting strictness. The slice therefore has circle
+length at most $1/2$.
+
+Average the membership indicator over the $2^{d-1}$ permissible bit
+vectors, obtaining a density in $[0,1]$ on the $v$-space. For each
+choice of the other bits, the two choices for $b_i$ give disjoint
+half-circles, each with $dx_i=dv_i/4$. The average density integrated
+along $s$ in the coordinate $v_i$ is thus at most one.
+Write $p$ for its mass on the all-low unit cube and $q_i$ for the
+mass on the unit cube with $i$ high. Put $q=\sum_i q_i$.
+The Jacobian gives $\mu(A)=(p+q)/2^{d+1}$.
+
+For exactly one high among $i,j$ the available length before the
+slice bound is $2(1-|s-2|)_+$, where $u_+=\max(u,0)$.
+Adding the low square adds $(1-|s-1|)_+$. Integrating the minimum
+of one and the respective lengths gives $3/2$ and $9/4$.
+Indeed the first capped tent has two triangular ends of area $1/4$
+and a plateau of length one. The second integral is $1/2+1+3/4$
+on the three successive unit intervals. Thus
+\[
+ q_i+q_j\le3/2,\qquad p+q_i+q_j\le9/4.
+\]
+Averaging pairs gives $q\le3d/4$ and $p+2q/d\le9/4$.
+Consequently $p+q\le3(d+1)/4$. For $p=0$ use the first bound.
+The inequalities $3d\,20^d<8\cdot23^d$ for all $d$ and
+$3(d+1)50^d<8\cdot58^d$ for $d=2,3$ or $d\ge9$ follow by checking
+through $d=9$ and comparing successive ratios.
+The remaining finite bounds follow below.
+\end{proof}
+
+\section{Exact refinement of the five middle dimensions}
+Average the density over permutations of coordinates. This preserves
+the objective and every pair inequality, including the slice bound.
+Divide each unit interval into $k$ equal cells. Let $X$ denote cell
+masses multiplied by $k^d$, so $0\le X\le1$. Identify cells related
+by permutation. The objective $cX$ counts each orbit with its
+multiplicity, giving $k^d(p+q)$.
+
+Fix a cell of the other $d-2$ low coordinates. For a pair of low
+coordinates ($h=0$), or the first high and second low ($h=1$), group
+squares by the sum $t$ of their two zero-based cell indices after
+subtracting any high offset. For a group of $N$ squares let $R$ be
+the sum of their $X$ values and $Y$ their total scaled mass below
+the diagonal $ks=t+hk+1$. Both $Y$ and $R-Y$ are at most $N/2$.
+Assign $(1+h)Y$ to band $t+hk$ and $(1+h)(R-Y)$ to the following
+band, counting the opposite high orientation by symmetry.
+Each band $b$ corresponds to $b\le ks<b+1$. Its total is at most
+$k$, since the unscaled mass is bounded by the product of slice
+length one, band width $1/k$ and other cell volume $k^{2-d}$.
+Dropping the lower bound on $R-Y$ only enlarges the feasible region.
+
+Write these constraints as $Az\le b$, $0\le z\le u$, with $z=(X,Y)$
+and zero objective coefficients on $Y$. For any nonnegative row
+weights $w$, multiplication and the variable bounds give
+\[
+ k^d(p+q)\le w^\top b+\sum_j u_j\bigl(c_j-(w^\top A)_j\bigr)_+.
+\]
+The five saved vectors use denominator $10^7$. Integer evaluation of
+this formula by \texttt{grid.py} gives the following upper bounds.
+The last column is rounded for orientation only.
+\begin{center}
+\begin{tabular}{rrrr}
+$d$ & $k$ & upper bound for $p+q$ & rate at the bound\\ \hline
+4&4&$1853/512$&0.5799144\\
+5&4&$17737/4096$&0.5835365\\
+6&4&$645/128$&0.5832525\\
+7&6&$31706521652897/5598720000000$&0.5801572\\
+8&4&$8501638750087/1310720000000$&0.5792157
+\end{tabular}
+\end{center}
+Comparison with $2^{d+1}(584/1000)^d$ and, for $d=4,7,8$, with
+$2^{d+1}\Lw^d$ completes the proof. Dimensions five and six remain
+undecided against the latter benchmark.
+
+\paragraph{Verification scope.}
+\par\textbf{Lean 4 verification architecture.} \texttt{BoxBound.lean} proves the finite inequalities.
+\texttt{ParitySlices.lean} checks the carry implication, integer
+combination of the two mass estimates and dimension arithmetic,
+including the coarser all-dimension threshold $0.59$.
+The measure argument and grid reduction are mathematical proofs
+in this paper. Python verifies the five finite inequalities by exact
+arithmetic. No claim of optimality of the weights or priority is needed.
+
+\begin{thebibliography}{1}
+\bibitem{Lewis} Z. J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/two-regime-tower}{Two-regime tower, manuscript and certificate},
+revision \texttt{d747596743ef}. Used for the numerical benchmark.
+\end{thebibliography}
+\end{document}

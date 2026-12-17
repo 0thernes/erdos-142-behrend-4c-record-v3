@@ -1,5 +1,7 @@
 # Behrend 4c v3 · Signed memory, cutoff and proxy corrections
 
+**Conditional follow-up study 0.1.0.** The [two-regime comparison](studies/two-regime/README.md) tests a different profile at 0.580518528000 and proves a restricted upper volume rate of 0.68. Its integer application remains conditional. The v3 witness and corrections below retain their original scope.
+
 **17 December 2026 · Verifier correction v1.0.3.** The [negative-child estimate](proxy/README.md) requires two powers of κ after normalization. The printed test and the old verifiers used three. Both implementations now check the stronger inequality. The pinned witness still passes at 28 millionths. A [regression](proxy/regression.py) tests rejection at 26 millionths. The [proof](proxy/Proxy.lean) and [two-page note](proxy/proxy.pdf) give the calculation. The historical manuscript and verification receipt refer to the earlier version. The continuous estimates and integer extraction remain under review.
 
 **17 December 2026 · Correction to v1.0.1.** Read the [two-page corrigendum](erratum/cutoff.pdf) and [replay instructions](erratum/README.md) with the original paper. The archived manuscript and witness remain unchanged. For negative memory use the strict indicator $s<r$. The printed comparison at $s=r$ fails. The torus sets have positive volume and contain progressions. Progression-free integer sets are the intended result of the separate extraction step.

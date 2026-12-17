@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,71,91}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdfauthor={Alexander Stephen Donahue},pdftitle={A 512-bin residual correction for a torus tower}]{hyperref}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pp}[1]{(#1)_+}
+\newtheorem{prop}{Proposition}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+{\color{ink}\small\textsc{Three-term progressions \quad / \quad Conditional certificate \quad / \quad 17 December 2026}}
+\par\medskip
+{\huge\bfseries A 512-bin residual correction\\[4pt] for a torus tower\par}
+\medskip
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington \qquad
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+
+\medskip
+\textbf{Abstract.}
+A lower bound on the remainder discarded in a one-step comparison can be fed back through the positive transfer operator. We give an exact 512-entry certificate using the original two-regime profile of Lewis \cite{lewis}. Conditional on its analytic comparison with the two terms retained below, the rate rises from $0.58051852769$ to $0.58051852794$. The construction leaves the original profile parameters fixed. It gives a second check on the mechanism in \cite{joint}. The two improvements cannot be added.
+
+\par\smallskip\noindent{\small\textbf{MSC 2020.} 11B25, 11B30, 05D05.}
+\section*{1.\quad Introduction and preliminaries}
+We test whether additional slack can propagate between states while the original profile stays fixed. All transfer inequalities below concern the volume step of the three-term progression construction.
+Write $I=[-1/2,5/6]$, $N_0=98304$, $r=36217/N_0$, $B=N_0/82808$, $g=B-1/(2r)$, $\kappa=0.00743$ and $z_1=40464B/N_0$. Use the state space, positive linear transfer $\R$, and original test $f$ of \cite{lewis}. A state $s$ has coordinate $x\in I$, memory $h$ and type ordinary or nonordinary. Nonordinary includes every marked and pre-marked state. Put $\lambda=0.58051852769$, $C=0.385$, $D=0.063$ and
+\[
+ p(s)=\ind_{\{s\ \mathrm{ordinary},\,x<r\}}
+       \left(C\kappa^2x^2\pp{h}+D\kappa\pp{x}h^2\right),
+ \qquad F=f+p.
+\]
+Our analytic hypothesis on the reachable states is
+\begin{equation}
+                  \R f(s)\ge \lambda F(s). \tag{1}
+\end{equation}
+This is stronger than the uncorrected comparison. The retained-term argument in \cite{joint} uses the original comparison at $h=0$ and the same signed strip estimates at the rate in use. Here they must hold at Lewis's original rate and profile. For $h>0$ the child polynomial remainder, after removing the squared child memory, is bounded below by
+\[
+ 0.449-\frac{0.11\kappa}2-\frac{0.15\kappa^2}4-\frac{0.01\kappa^3}8>2\lambda C .
+\]
+For $0\le x<r$, the negative derivative of the quadratic proxy at $gx-1/3$ is at least $0.146711+2(0.008579)/3>4\lambda D$. The factors $2$ and $4$ account for branch weight and integration. The checker verifies the price inequalities. The continuum estimate, including clipping at $r$, is a separate hypothesis.
+
+\begin{prop}
+Assume (1) and the two-regime transition formulas and profile bounds specified below. Put $\eta=1/4000000000$ and $\mu=\lambda+\eta$. The supplied nonnegative step function $Y$ satisfies $\R(F+Y)\ge\mu(F+Y)$ on every reachable state.
+\end{prop}
+
+\newpage
+\section*{2.\quad Building a lower bound on every bin}
+Split $I$ into $256$ bins of length $1/192$, half open on the right except for the final bin. Index nonordinary bins first and ordinary bins second. Bounds below use the closed hull $[x_0,x_1]$ of each bin $i$. Write $w=gx+h$, $z=bx-2\sigma\delta$, where $\sigma\in\{1,-2\}$. The ordinary case has $(b,\delta)=(B,0)$ with $|h|\le\kappa$. Otherwise $1.13\le b\le B$, $0\le\delta\le0.002$ and $|h|\le0.014$. Let $H$ denote the appropriate memory bound. Enclose $z$ by $[l,u]=[Bx_0,Bx_1]$ in the ordinary case and otherwise by
+\[
+ l=\min(Bx_0,1.13x_0)-0.004,\qquad
+ u=\max(Bx_1,1.13x_1)+0.008 .
+\]
+Set $\bar v=\min(v,1/2)$. The direct and reflected intervals have weights $1/2$ and $1/4$ and endpoints
+\[
+ A=\max(w,\bar z-1/2)-1/3,\quad U=\min(A+1,\bar z+2/3),\quad
+ E=\min(-2A,2/3-2\bar z),\quad -2A .
+\]
+These formulas also hold after saturation at $z>1/2$, since there $w<0$ and both ranges equal $[-1/3,2/3]$ up to endpoints. For each bin define
+\begin{align*}
+ a&=\max(gx_0+H,\bar u-1/2)-1/3,&
+ a_0&=\max(gx_1-H,\bar l-1/2)-1/3,\\
+ b_*&=\min(a_0+1,l+2/3),&
+ c&=2/3-2\bar l,\qquad d=-2a .
+\end{align*}
+We have $a_0\le A\le a$. Therefore $[a,b_*]$ and $[c,d]$ lie in their respective branches, treating reversed intervals as empty. If $l>1/2$, $a_0+1\le 2/3$ also gives $b_*\le U$. The bin estimates include all threshold cases.
+
+For $u<z_1$ all children are ordinary and have memory $m\kappa x$ with $m=-1,2$ respectively. For any interval $[v,t]$, write $j=\min(t,r)$, $L_m=\min_{[x_0,x_1]}\pp{mx}$, $Q_m=\min_{[x_0,x_1]}(mx)^2$. Put $J_m(v,t)=0$ when $j\le v$, and otherwise put
+\[
+ J_m(v,t)=\kappa^3\left[
+ C L_m\,\frac{j^3-v^3}3+
+ D Q_m\,\frac{(j_+)^2-(v_+)^2}2\right].
+\]
+Integration of $p$ gives $P_i\le \R p(s)$ with $P_i=\ind_{\{u<z_1\}}(J_{-1}(a,b_*)/2+J_2(c,d)/4)$.
+
+Take the step heights from \texttt{gain.json} divided by $10^{21}$. In each parent bin let $y$ denote the ordinary child profile when $u<z_1$, the nonordinary one when $l\ge z_1$, and the pointwise minimum of the two otherwise. By nonnegativity,
+\[
+ K_i(Y)=\tfrac12\int_a^{b_*} y(t)\,dt+\tfrac14\int_c^d y(t)\,dt\ \le\ \R Y(s).
+\]
+As above a reversed interval contributes zero. No regularity across bin boundaries is required.
+
+\newpage
+\section*{3.\quad The upper envelope and the residual test}
+For ordinary states take $U_i=1.05$. Indeed the original formula gives
+$F\le1+\kappa/2+\kappa^3+\kappa^4+\kappa^5+(C+D)\kappa^3$ using $|S|<1/2$, $|m_j|<1$ for $j=3,4,5$, nonnegative quadratic coefficient and nonnegative penalties. For nonordinary states take $U_i=1.36$ by the integral formula and $3(1.05)/(4\lambda)<1.36$. For $l\ge z_1$ the profile knots and plateau give $U_i=1$ in either class.
+
+For $u<z_1$ improve the envelope by replacing $U_i$ by its minimum with $1.05(1+\Delta)/(2\lambda)$, where
+\[
+ \Delta=\begin{cases}
+ (B-g)x_1+\kappa &\text{ordinary},\\
+ \max((1.13-g)x_1,(B-g)x_1)+0.022 &\text{otherwise}.
+ \end{cases}
+\]
+Indeed $z-w\le\Delta$ and the total branch weight is at most $(1+z-w)/2$, as follows by splitting at $z-w=0,1/2$. All children here are ordinary. Applying (1) yields the announced refinement. Thus $F(s)\le U_i$ in every case.
+
+\begin{proof}[Proof of the proposition]
+The rational computation in \texttt{certificate.py} gives
+\[
+ \min_{0\le i<512}\big(P_i+K_i(Y)-\mu Y_i-\eta U_i\big)
+          >306338\cdot10^{-18}.
+\]
+Every integral sums exact bin overlaps. Thus
+$\R(F+Y)\ge\lambda F+P_i+K_i(Y)\ge\lambda F+\mu Y_i+\eta U_i
+\ge\mu(F+Y)$.
+\end{proof}
+Since $\max Y<0.01$, $F+Y\le2$. The depth-one volume $1/3$ dominates $(F+Y)/6$. Positivity gives a depth-$d$ volume of at least $\mu^{d-1}(F+Y)(s_0)/6$ at the root $s_0$, where $f(s_0)>0$.
+
+\textbf{Scope.} Assuming in addition the geometric, trimming and integer-transfer arguments of \cite{lewis}, the resulting base-two coefficient satisfies
+\[
+  2.505331884971359 < \sqrt{8\log_2(1/\mu)} < 2.505331884971360 .
+\]
+The logarithm check sums $2\sum_{j=0}^{24}v^{2j+1}/(2j+1)$ for $v=(x-1)/(x+1)$, $x=1/\mu,2$, with tail at most $2v^{51}/(51(1-v^2))$. \par\textbf{Lean 4 verification architecture.} Lean checks the abstract lift and iteration, two interval inclusions, strip midpoint and price inequalities. Python checks rational inputs and rows. The result is conditional and falls short of the target $2$.
+
+\begin{thebibliography}{2}
+\small
+\bibitem{lewis} Z. J. Lewis, \emph{Two-regime marked tent law, parent-class splitting, and cubic-slope envelopes for Behrend's constant}, \href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/two-regime-tower}{two-regime-tower, revision \texttt{d747596743ef}}.
+\bibitem{joint} A. S. Donahue, joint two-stage correction, companion manuscript \texttt{rates/Joint.pdf}, retained-term argument only.
+\end{thebibliography}
+\end{document}

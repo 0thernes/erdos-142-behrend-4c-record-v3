@@ -1,0 +1,177 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,71,91}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdfauthor={Alexander Stephen Donahue},pdftitle={Two corrections and a volume barrier for reflected torus towers}]{hyperref}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{(#1)_+}
+\newtheorem{thm}{Theorem}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+{\color{ink}\small\textsc{Three-term progressions \quad / \quad Research note \quad / \quad 17 December 2026}}
+\par\medskip
+{\huge\bfseries Two corrections and a volume barrier\\[4pt] for reflected torus towers\par}
+\medskip
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington \qquad
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+
+\medskip
+\textbf{Abstract.}
+We obtain an upper rate of $17/25$ for a class of adaptive two-branch transfers that includes the windows in the two-regime construction of Lewis \cite{L}. Thus these windows cannot supply the volume rate $1/\sqrt{2}$ required by the usual conversion for coefficient $2$. Within the smaller range they do permit, we retain two positive terms in the ordinary comparison and propagate them through both stages. An exact rational witness passes at $\lambda=0.580518528000$, an increase of $3.10\cdot10^{-10}$ over the numerical input in \cite{L}. The corresponding integer conclusion is conditional on the analytic reductions stated below. These results leave the asymptotic in Erd\H os problem 142 open.
+
+\par\smallskip\noindent{\small\textbf{MSC 2020.} 11B25, 11B30, 05D05.}
+\section*{Introduction and preliminaries}
+Let $r_3(N)$ be the largest size of a subset of $[1,N]$ containing no nonconstant three-term progression. In the lower bound $N2^{-(C+o(1))\sqrt{\log_2 N}}$ we seek a smaller $C$. We first isolate a restriction that survives arbitrary auxiliary memory, then quantify a smaller gain inside that restriction.
+\section{A two-valued upper bound}
+A state has a real coordinate $x$ and arbitrary auxiliary data. The child coordinate has density $1/2$ on $[a,u]$ and $1/4$ on $[e,-2a]$, added on overlaps. The remaining data can be chosen separately on each branch. Assume
+\[
+ a\ge-1/2,\quad 0\le u-a\le1,\quad 0\le-2a-e\le1.
+\]
+Only when $x\le0$, require also $u\le2/3+1/100$ and, for a nonempty reflected interval of positive length, $e\ge2/3-2/100$ and $-2a\le5/6$.
+\begin{thm}
+With initial volume at most $1/3$, the volume after $j$ transfers is at most $(17/25)^j$ at every state. The choice of legal intervals can vary with depth and history.
+\end{thm}
+\begin{proof}
+Let $m$ be total mass and $p$ its mass on the positive half-line. Always $m\le3/4$, $p\le1/2$. Indeed if $a\ge0$ only the direct branch contributes positive mass. Otherwise it contributes at most $(1+a)/2$ and the reflected branch contributes at most $-2a/4$.
+
+For $x\le0$ we have $m\le 1/2+(5/6-2/3+2/100)/4=41/75$.
+If the reflected branch is empty, $p\le(2/3+1/100)/2$. Otherwise $a<0$ and
+$p\le(1+a)/2+(-2a-2/3+2/100)/4=203/600$.
+For $V(x)=18/25+(7/25)\ind_{\{x>0\}}$ we obtain
+\[
+ \R V=(18m+7p)/25\le(17/25)V(x)
+\]
+in both cases. Positivity and $1/3\le V\le1$ give the result by induction.
+\end{proof}
+
+\newpage
+\section{Where the bound applies}
+Write $n=98304$, $r=36217/n$, $B=n/82808$, $\beta=1/(2r)$,
+$g=B-\beta$, $\kappa=0.00743$ and $z_1=40464B/n$. We use the parameters, profiles, signs $\sigma\in\{1,-2\}$ and reachable states of \cite{L}. Let $z=bx-2\sigma\delta$ be the effective selector, $w=gx+h$. For $z\le1/2$ the windows are
+\[
+ a=\max(w,z-1/2)-1/3,\quad u=\min(a+1,z+2/3),\quad
+ e=\min(-2a,2/3-2z).
+\]
+For $z>1/2$ both intervals are $[-1/3,2/3]$. Thus on the preserved domain $[-1/2,5/6]$ the theorem applies, since $b>0$ and $0\le\delta\le.002$ imply $z\le.008$ for $x\le0$. The usual conversion $C(\lambda)=\sqrt{8\log_2(1/\lambda)}$ requires $2\lambda^2\ge1$ for $C\le2$. Here $2(17/25)^2<1$. This restriction concerns this family and this particular conversion. It gives no upper bound on $r_3(N)$.
+
+\section{A conditional lower certificate}
+Set $\lambda=.580518528000$ and $\Lambda=\lambda+82\cdot10^{-12}$. Use the two-stage function $f$ of \cite{L} with the replacement knot data in the accompanying witness. The following are the analytic inputs to the lower certificate.
+\begin{enumerate}
+\item The reachable-state geometry, positive volume recurrence and branch formulas of \cite{L} hold. For the integer conclusion we also require its carry, trimming, height and sampling arguments.
+\item For the new data use the ordinary endpoint-integral comparison of \cite{L} before discarding the terms isolated below, including the proxy error estimates and signed strip bounds. The four ordinary chord-error bounds apply to the original functional form at these new knots, with budget $(\Lambda-\lambda)W$ interpolated on each cell.
+\item The marked and pre-marked comparisons of \cite{L} have the stated piecewise concavity for the uncorrected functional form on the new data. The fixed endpoint at $T$ covers the constant tail. The original Stage 2 definition below $z_1$ is equality $\R f=\lambda f$.
+\end{enumerate}
+The numerical hypotheses are checked by rational arithmetic. The real-variable implications of these hypotheses, including the integer transfer, remain separate proof obligations for full formal verification.
+
+\textbf{Retained terms.} On ordinary states only put
+\[
+ P(s,h)=\ind_{\{s<r\}}\bigl(C_0\kappa^2s^2\pos{h}
+       +D_0\kappa\pos{s}h^2\bigr),\qquad C_0=.385,\quad D_0=.063.
+\]
+Here $s$ is the coordinate and $\pos{t}=\max(t,0)$. On ordinary states $Bs<z_1$ the sharpened comparison needed is
+\[
+ (\R f)(s,h)-(\R f)(s,0)
+ \ \ge\ \lambda\bigl(f_h(s)-W(s)+P(s,h)\bigr).
+\]
+We detail how to retain both terms without changing the other budgets.
+
+\newpage
+\section{Endpoint calculation}
+Put $A_s=gs-1/3$, $p(y)=.268387-.146711y+.008579y^2$ and
+$M(y)=1.08931-.42756y-2.05154y^2-.16990y^3$. In the notation of \cite{L} define
+\begin{align*}
+ Q(u)&=\bigl(M(A_u)+\kappa\min(u,0)p'(A_u)\bigr)/(4\lambda),\\
+ m_3(u)&=M'(A_u)/(12\lambda),\qquad
+ m_4(u)=M''(A_u)/(48\lambda),\qquad m_5=-.16990/(40\lambda).
+\end{align*}
+On $J=[A_r-\kappa,A_{-1/2}+\kappa]\subset(-1/2,0)$, $Q$ is concave, $m_3$ positive increasing and $m_4$ affine. Using the endpoints gives for $|q|\le\kappa/2$
+\[
+ Q(u)+qm_3(u)+q^2m_4(u)+q^3m_5
+ \ge\min_J Q-\tfrac{\kappa}2\max_J m_3-\tfrac{\kappa^2}4\max_J|m_4|
+ -\tfrac{\kappa^3}8|m_5|>.448976>2\lambda C_0 .
+\]
+For $s<r$ and $h>0$, the discarded child polynomial is $q^2$ times this expression with $q=-\kappa s$. Half its integral from $A_s$ to $A_s+h$ supplies $\lambda C_0\kappa^2 s^2 h$. For $0\le s<r$ and either sign of $h$, the quadratic proxy integral contains the unused term
+$-\kappa s h^2 p'(A_s)/4\ge\lambda D_0\kappa s h^2$ since $-p'(-1/3)>4\lambda D_0$. These two terms are distinct. For $s<0$ the first derivative has already been spent in $Q$, and for $h<0$ the child polynomial is charged against the existing cubic budget.
+
+For the truncated strip $s=r-d$, $h=-t<0$, $0<\beta d<t$, first take the full lower shift. The extra interval to remove is $[A_s-t,A_s-\beta d]$, with midpoint $A_r-(t+(B+g)d)/2$. On it the upper bound $W(A_r)+m(u-A_r)+\kappa r S_{\chi,\max}$ uses the lower slope $m$ on the left of $A_r$ and the original upper bound for the linear term. Its half integral is covered by $\lambda\Psi_{\chi,-}$ in \cite{L}, so it does not spend the retained derivative. At $s=r$ we set $P=0$.
+
+\textbf{Ordinary payment.} For each mesh node take $[l,v]$ to be the union of its incident ordinary cells. Define
+\[
+ a_*=\max(gl-1/3+\kappa,Bv-5/6),\quad t_*=\min(r,2/3+Bl),\quad
+ e_*=\min(r,2/3-2Bl).
+\]
+The direct interval contains $[a_*,t_*]$ with $a_*<0<t_*$. If $e_*<r$, the reflected interval contains $[e_*,r]$. Indeed $-2a_*>r$ and $1+a>r$. The incoming ordinary child memories are $-\kappa x$ and $2\kappa x$. Writing $L=\pos{-v}$, $H=\pos{l}$, direct integration gives $\R P\ge G$ throughout the incident cells, where
+\[
+ G=\kappa^3\left[
+ C_0\frac{L(t_*^3-a_*^3)+H(r^3-e_*^3)}6+
+ D_0(L+H)^2\left(\frac{t_*^2}4+\frac{r^2-\pos{e_*}^2}2\right)\right].
+\]
+The ordinary comparison uses the left limit at the last node. The selector at equality uses the pre-marked test.
+
+\newpage
+\section{Propagation and exact checks}
+For $M_0=37\cdot10^{15}$ the payment used at a node is $\Lambda\lfloor M_0G/\Lambda\rfloor/M_0$. Each of the two payments on a cell is bounded by $\R P$ throughout the cell. Their interpolant has the same property. Thus the original chord allowance applies without differentiating $P$ or the payments. Together with the endpoint calculation this gives $\R(f+P)\ge\lambda(f+P)$ in the ordinary region $Bx<z_1$.
+
+On nonordinary states with $z<z_1$ add $U(x)/\lambda$ to $f$ and call this addition $J_2$ (zero elsewhere). Take $U=0$ off $[-.3,.4]$. On each of the 1,400 equal subintervals use $10^{-16}\lfloor10^{16}G\rfloor$ with the three endpoints replaced by
+\begin{align*}
+ a_*&=\max(gl-1/3+.01,.488-5/6),\\
+ t_*&=\min(r,2/3+\min(0,1.2l)-.004),\\
+ e_*&=\min(r,2/3-2(1.13l-.004)).
+\end{align*}
+Use right-hand values at internal cuts. Here $1.13\le b\le1.2$, $|h|\le.01$ on the support, and $z\le.488<z_1$. For $l<0$ the reflected bound uses only the empty interval. Therefore $\R P\ge U$ and the Stage 2 equality pays for $J_2$. Whenever $z\ge z_1$, both child intervals contain the entire support, and their states are nonordinary. Consequently the additional contribution is constant on every such row,
+\[
+ \R J_2=\frac{3}{4\lambda}\int U,\qquad
+ \int U=\frac{457733159}{2\cdot10^{18}}.
+\]
+All marked and pre-marked chord estimates are unchanged. Positivity gives $\R F\ge\lambda F$ for $F=f+P+J_2$. Under the stated inputs $F$ is bounded above by $2$ and $F(0)>0$ at the root. Iteration from volume $1/3$ yields at least $F(0)\lambda^{d-1}/6$ there.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Family & Tests & Failures with payment & Failures if removed\\
+\midrule
+Ordinary & 89,617 & 0 & 88,802\\
+Marked & 50 & 0 & 50\\
+Pre-marked & 282 & 0 & 282\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ordinary integral replay uses exact Simpson integration only on cubics after splitting at sign changes, with separate piecewise-linear primitives. The knot replay reuses the original evaluator and adds the correction afterward. Under the integer-transfer assumptions the coefficient is at most $C(\lambda)$, with
+$2.505331884733289<C(\lambda)<2.505331884733290$.
+\par\textbf{Lean 4 verification architecture.} \texttt{Joint.lean} proves the abstract upper bound, interpolation and local comparison implications. The witness arithmetic runs separately in Python. Neither the full analytic reduction nor the integer bound is certified by that Lean file.
+
+\newpage
+\section{What if some layers have no endpoint caps?}
+The two endpoint restrictions need not hold at every level to exclude coefficient $2$. Keep the underlying branch widths, lower endpoint bound and reflected endpoint rule at every level. On a capped level require the two additional inequalities of Theorem 1 for nonpositive states. On a free level drop both. The schedule is fixed by depth, with arbitrary legal choices of windows at each state.
+
+\begin{thm}
+If the upper asymptotic density of free levels is at most $3/8$, the upper volume rate is at most
+\[
+ \left((3/4)^3(307/450)^5\right)^{1/8}<1/\sqrt{2}.
+\]
+The free levels may be adjacent.
+\end{thm}
+\begin{proof}
+Write $q=164/225$ and use the majorants $V_0=1$ and $V_1(x)=q+(1-q)\ind_{\{x>0\}}$. Let $c_j$ indicate a capped level, with an artificial $c_0=1$ since $1/3\le V_1$. Set $\rho_0=3/4$ and $\rho_1=307/450$. We claim that at each step
+\[
+ \R_j V_{c_{j-1}}\le\rho_{c_{j-1}}V_{c_j}.
+\]
+Indeed, with $a=1$ or $q$ the incoming nonpositive weight, the left side is $am+(1-a)p$. The unrestricted bounds give $3a/4+(1-a)/2$, exactly the incoming factor. When $c_j=1$ and $x\le0$, the improved bounds give instead
+\[
+ a\frac{41}{75}+(1-a)\frac{203}{600}
+ \le q\left(\frac{3a}{4}+\frac{1-a}{2}\right).
+\]
+This is equality for $a=1$ and strict at $a=q$. Iteration gives the product of the incoming factors for indices $0$ through $j-1$. The dummy index changes the number of free levels by at most one. Taking logarithms, dividing by $j$ and using $\rho_0>\rho_1$ proves the asserted upper rate. The final strict comparison follows by raising to the eighth power.
+\end{proof}
+The exact expression is approximately $0.706889674$. A proposed construction that only relaxes the two endpoint caps must therefore do so more frequently than three levels in eight in the upper-density sense. Greater frequency alone supplies no lower bound. The Lean theorems \texttt{switch\_row}, \texttt{switching} and \texttt{three\_of\_eight} check the local estimate, induction and strict numerical comparison. The passage to upper density is the logarithmic argument above.
+
+\begin{thebibliography}{1}
+\bibitem{L} Z. J. Lewis, \href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/two-regime-tower}{Two-regime tower, manuscript and verifier}, revision \texttt{d747596743ef}. We use the two-stage comparison, parameter tables and arithmetic verifier at this revision.
+\end{thebibliography}
+\end{document}
