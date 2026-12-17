@@ -1,0 +1,10 @@
+/lean/PalomarChallenge.lean text eol=lf
+/lean/PalomarSolution.lean text eol=lf
+/lean/Solution.lean text eol=lf
+/lean/VerifyAxioms.lean text eol=lf
+/lean/comparator.json text eol=lf
+/lean/formalization.yaml text eol=lf
+/erratum/* text eol=lf
+/erratum/*.pdf binary
+/README.md text eol=lf
+/CHECKSUMS.sha256 text eol=lf

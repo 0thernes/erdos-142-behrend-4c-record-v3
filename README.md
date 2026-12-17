@@ -1,10 +1,14 @@
-# Behrend Constant 4c Record ($C_{4c} < 2.505332199 < 2.505332200$)
+# Behrend 4c v3 · Signed memory and the cutoff correction
+
+**17 December 2026 · Correction to v1.0.1.** Read the [two-page corrigendum](erratum/cutoff.pdf) and [replay instructions](erratum/README.md) with the original paper. The archived manuscript and witness remain unchanged. For negative memory use the strict indicator $s<r$. The printed comparison at $s=r$ fails. The torus sets have positive volume and contain progressions. Progression-free integer sets are the intended result of the separate extraction step.
+
+For the fixed rate $0.580518449$, the conversion lies strictly between 2.505332198191 and 2.505332198192. This gives no lower bound on the global constant. The integer application remains under review. The [Tao project snapshot](https://github.com/teorth/optimizationproblems/blob/e6cbdb9034b52774f4c79b1dab990a5b2ba7a340/constants/4c.md) marks the entry with an asterisk. The [two-regime preprint by Lewis](https://github.com/ZachL111/erdos-142/tree/29393e1f42d1cdb228e50ca50c3a28eb05492c03/two-regime-tower) separately reports 2.505331886. Neither report establishes optimality.
 
 **Author:** Alexander Stephen Donahue ([ORCID `0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648))  
 **Affiliation:** Independent Researcher, Spokane, Washington, USA  
 **Contact:** `0_0@0thernes.art`
 
-## Certified Record Bounds (Entry 4c of `teorth/optimizationproblems`)
+## Candidate integer bounds, conditional on the continuous argument and transfer
 
 $$
 \lambda = \frac{580{,}518{,}449}{1{,}000{,}000{,}000} = 0.580518449,
@@ -18,8 +22,8 @@ $$
 C_{\mathrm{nat}} \le \sqrt{8\ln\!\left(\frac{1{,}000{,}000{,}000}{580{,}518{,}449}\right)} < 2.085825874087 < \mathbf{2.085825875}.
 $$
 
-Strictly improves on:
-- **Kawane PR `#865` (`[Kaw2026b]`, live `main` #1):** `2.505332492*` ($\lambda = 0.580518375$, $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}397{,}616$) by **$\Delta\lambda = +7.40 \times 10^{-8}$** ($\Delta C_{4c} = -2.93 \times 10^{-7}$),
+The following comparisons use earlier fixed rates.
+- **Kawane PR `#865` (`[Kaw2026b]`, earlier comparison):** `2.505332492*` ($\lambda = 0.580518375$, $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}397{,}616$) by **$\Delta\lambda = +7.40 \times 10^{-8}$** ($\Delta C_{4c} = -2.93 \times 10^{-7}$),
 - **Donahue PR `#932` (`[Don2026-4c2]`):** `2.505332346*` ($\lambda = 0.580518412$, $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}420{,}292$) by **$\Delta\lambda = +3.70 \times 10^{-8}$** ($\Delta C_{4c} = -1.47 \times 10^{-7}$),
 - **Donahue PR `#860` (`[Don2026-4c]`):** `2.505332615*` ($\lambda = 0.580518344$),
 - **Gu PR `#840` (`[Gu2026]`):** `2.505333822*` ($\lambda = 0.580518040$),
@@ -55,6 +59,10 @@ lake env lean VerifyAxioms.lean
 ## Honest Verification Boundary & AI Disclosure
 
 - Unrefereed preprint (**not peer reviewed**). AI coding, proof-engineering, and typesetting assistants were used under the direction, review, and independent verification of Alexander Stephen Donahue.
-- The constructive Lean 4.35.0 suite machine-checks the generalized carry-exclusion and nonzero marked-memory identities, quadratic concave integral bounds, signed $\chi$-midpoint identities, $x_*$-jump elimination, all 34 geometry/marked-memory/chord/concavity inequalities, exact 10-term `atanh` log conversion ($C_{4c} < 2.505332199$, $C_{\mathrm{nat}} < 2.085825875$), non-vacuity witnesses, and the 9th-decimal sharpness refutation $\neg(C_{4c} < 2.505332198)$.
+- The original Lean suite checks rational comparisons, finite algebraic identities and parameter conditions. Its tight-target test concerns the conversion of a fixed witness. The separate [Lean correction](erratum/Cutoff.lean) proves the endpoint obstruction under explicit local hypotheses.
 - The $67{,}915$-node exact rational witness (`witness_n73728.json`, SHA-256 `273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc`) and all 19 mark knot integrals are verified independently by two zero-shared-code zero-float pure-Python `Fraction` verifiers.
-- Continuous Fubini/Lebesgue and Green–Wolf random affine map transfer steps are proved in prose as in `[Gu2026]` and `[Kaw2026b]`. **Erdős Problem #142 remains open.**
+- The continuous estimates and integer extraction are separate obligations. **Erdős Problem #142 remains open.**
+
+## Reproducible checksums
+
+The current manifest uses Git blob bytes. Six original Lean and metadata entries were hashed after Windows line-ending conversion. Their Git content is unchanged. On a fresh checkout, run `sha256sum -c CHECKSUMS.sha256` from the repository root.

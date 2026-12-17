@@ -1,0 +1,3 @@
+'Cutoff.printed_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.base_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
