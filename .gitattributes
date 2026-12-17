@@ -12,3 +12,7 @@
 /proxy/*.pdf binary
 /verify.py text eol=lf
 /verify_independent.py text eol=lf
+/.gitattributes text eol=lf
+/paper/main.tex text eol=lf
+/witness_n73728.json -text
+/dist/* binary
