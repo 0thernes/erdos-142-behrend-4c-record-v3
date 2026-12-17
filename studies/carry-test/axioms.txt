@@ -1,0 +1,8 @@
+'CarryTest.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryTest.last_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryTest.full_direct_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryTest.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryTest.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryTest.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryTest.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryTest.law_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

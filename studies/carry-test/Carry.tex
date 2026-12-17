@@ -1,0 +1,96 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,71,91}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdfauthor={Alexander Stephen Donahue},pdftitle={A depth-three obstruction for adjacent reflected windows}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathcal R}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+{\color{ink}\small\textsc{Three-term progressions \quad / \quad Carry test \quad / \quad 17 December 2026}}
+\par\medskip
+{\huge\bfseries A depth-three obstruction for\\[3pt] adjacent reflected windows\par}
+\medskip
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington \qquad
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+
+\medskip
+\textbf{Abstract.}
+In the usual adjacent-window torus recursion with terminal arc $(1/6,1/2)$, we exhibit a carry $-1$ whenever a paired child violates either of two width inequalities. This excludes a proposed two-state realization of volume rate $1/\sqrt{2}$. For systems required to pass this test at every state, a positive comparison gives upper rate $(2+\sqrt{10})/8$. The argument uses actual open intervals and is independent of the affine selector used to design the system.
+
+{\small\textbf{MSC 2020.} 11B25, 11B30, 47B65.}
+
+\section{Introduction and preliminaries}
+The paired relaxation in \cite{P} permits the volume rate $1/\sqrt{2}$ at an explicit tolerance. To test its compatibility with the original geometry of \cite{L}, we work directly with first-coordinate intervals, in units of circle length. These lengths equal half the direct width and one quarter of the reflected width in \cite{P}.
+
+Write $\T=\mathbb R/\mathbb Z$ and $\tau=(1/2,\ldots,1/2)$. A state has the open direct interval $(p,p+a)$ followed by the open reflected interval $(p+a,p+a+b)$, interpreted with the indicated real lifts. Assume $0\le b\le a\le1/2$ and $b\le1/4$. The direct branch keeps the remaining coordinates $X$ and the reflected branch replaces them by $\tau-2X$ in the torus. Use the terminal arc $I=(1/6,1/2)$ at depth one. To realize the adjacent-window parent pairing, assume $a=1/2$ whenever $b>0$.
+
+For a fixed parent and $0<t<b$, the two coordinates $p+t$ and $p+t+1/2$ lead to children $D$ and $R$. A progression with first-coordinate lifts $p+t,p+t+1/2,p+t$ has carry $-1$. Its tails exist if two points in the depth-two set at $D$ and one at $R$ sum to $\tau$ in $\T^2$. Indeed choose the midpoint tail to be half the sum of the two endpoint lifts. Its image under reflection then equals the third point modulo one. We construct endpoints with distinct terminal coordinates.
+
+\newpage
+\section{The collision test}
+Write the child windows as $(a,b)$ for $D$ and $(c,e)$ for $R$, now using $a,b$ for child lengths. Their offsets can be different. We say the pair is safe if no depth-two tail triple as above exists with distinct endpoint terminal coordinates.
+\begin{thm}
+Every safe pair satisfies
+\[
+  2a+e\le1,\qquad b>0\ \Longrightarrow\ a+b+c+e\le1.
+\]
+\end{thm}
+\begin{proof}
+An open real interval of length strictly greater than one contains a number congruent to $1/2$ modulo one. For an interval starting at $s$, use $1/2+\lfloor s-1/2\rfloor+1$. The open sum of positive-length intervals is the open interval with the added endpoints.
+
+If $2a+e>1$, both $a$ and $e$ are positive. Choose two direct pieces at $D$ and the reflected piece at $R$. Their sum covers the desired residue. Terminal lifts $3/16,11/48,1/12$ sum to $1/2$. The first two belong to $I$, and $1/2-2(1/12)=1/3\in I$ for the last.
+
+Now let $b>0$ and $a+b+c+e>1$. We have $a,c>0$ by the width bounds. Choose one reflected and one direct piece at $D$, and either piece at $R$. The attainable sums of the three real lifts form an open interval of length $b+a+c+e$. If $e>0$, the two possible open sum intervals overlap by $a+b>0$, so the excluded cut between the pieces of $R$ creates no hole. If $e=0$, use just the direct piece at $R$. For the terminal coordinates use the row matching the chosen branches.
+\[
+\begin{array}{c|ccc}
+ (D,D,R)&u&v&w\\ \hline
+ (\mathrm{reflected},\mathrm{direct},\mathrm{direct})&1/12&5/24&5/24\\
+ (\mathrm{reflected},\mathrm{direct},\mathrm{reflected})&1/12&1/3&1/12
+\end{array}
+\]
+Again the sum is $1/2$, with $u\ne v$ and the appropriate terminal memberships. This supplies a forbidden carry in each case.
+\end{proof}
+
+\textbf{Application.} In the critical two-state proposal of \cite{P}, every direct child has $a=1/2$ and the paired reflected child $H$ has $e=1/4$. Hence $2a+e=5/4>1$ regardless of offsets. Even the zero-error extremizer in that relaxation has $a=23/48$, $e=1/4$ on its active pair, with $2a+e=29/24>1$. Both fail this depth-three test. These examples are extremizers of the relaxation only.
+
+\newpage
+\section{An upper bound without a selector hypothesis}
+Require the preceding local test at every state of a stationary recursion, with measurable paired transitions. This holds if the same state rules exclude carry $-1$ at depth three for every state. It is an extra assumption on a system designed only for a particular terminal depth. Write $\R$ for the volume operator, counting each branch with its actual length. Put
+\[
+ q=\frac{\sqrt{10}-2}{2},\qquad \rho=\frac{2+\sqrt{10}}8,\qquad
+ V(a,b)=a+qb .
+\]
+Here $1/2<q<1$, $\rho=1/2+q/4$, and $q\rho=3/8$.
+
+\begin{thm}
+For any such recursion the upper volume rate is at most $\rho=0.6452847075\ldots<1/\sqrt2$.
+\end{thm}
+\begin{proof}
+Always $V\le\rho$. For a safe pair with $b>0$, Theorem 1 gives $V(D)+V(R)\le1$. For $b=0$, it gives $a\le1/2-e/2$, whence
+\[
+ V(D)+V(R)\le1+(q-1/2)e\le7/8+q/4=\rho(1+q).
+\]
+The latter estimate covers both cases. A parent with widths $(A,B)$ has unpaired direct length $A-B$ and paired length $B$ on each branch. Thus
+\[
+ \R V\le(A-B)\rho+B\rho(1+q)=\rho V(A,B).
+\]
+Since $q\R 1=q(A+B)\le V(A,B)$, iterating gives $q\R^{n+1}1\le\rho^n V$. A terminal arc of length $1/3$ can only reduce these volumes. Taking roots proves the result.
+\end{proof}
+
+\textbf{Scope.} The obstruction uses adjacent intervals, fixed tail maps, the specified terminal arc, and a uniform local carry exclusion. It gives no upper bound on general progression-free integer sets. Reaching coefficient $2$ by the standard volume conversion would require changing at least one hypothesis. No sharpness of the new upper bound is asserted.
+
+\section{Lean 4 verification architecture}
+\texttt{Carry.lean} constructs the triple in real lifts using the integer floor, checks the terminal coordinates and the midpoint, and proves the price bound and normalized recurrence by induction. The passage from a torus construction to this representation and from finite powers to a limiting rate is on paper.
+
+\begin{thebibliography}{2}\small
+\bibitem{L} Z. J. Lewis, \href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/two-regime-tower}{Two-regime tower, manuscript and verifier}, revision \texttt{d747596743ef}.
+\bibitem{P} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/77cc1f3ad953cd31c59484762f92d7220cac6bdc/studies/paired-windows}{A sharp volume bound for paired windows}, 2026.
+\end{thebibliography}
+\end{document}

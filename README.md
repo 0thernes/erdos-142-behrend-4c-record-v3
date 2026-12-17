@@ -1,5 +1,7 @@
 # Behrend 4c v3 · Signed memory, cutoff and proxy corrections
 
+**Depth-three carry test.** Both extremizers of the paired relaxation fail the [adjacent-window carry test](studies/carry-test/README.md). The resulting upper volume rate is about 0.645285 for the specified stationary model. This bound is independent of the selector. It gives no upper bound on progression-free sets in general.
+
 **Paired windows.** The [sharp bound and two-state examples](studies/paired-windows/README.md) locate the exact tolerance at which a relaxed model first permits a volume rate of 1/sqrt(2). The example at that threshold violates the original selector cancellation. The coefficient 2 for integers remains open.
 
 **Conditional follow-up study 0.1.0.** The [two-regime comparison](studies/two-regime/README.md) tests a different profile at 0.580518528000 and proves a restricted upper volume rate of 0.68. Its integer application remains conditional. The v3 witness and corrections below retain their original scope.
