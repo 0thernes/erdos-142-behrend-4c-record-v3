@@ -41,6 +41,13 @@ jobs:
           fi
           rm -f /tmp/Tamper.lean axioms.log
 
+      - name: Check the normalized loss and the separating tolerance
+        run: |
+          lean -j1 -DwarningAsError=true proxy/Proxy.lean
+          python3 -I -B proxy/regression.py
+          python3 -I -B erratum/check.py
+          sha256sum -c CHECKSUMS.sha256
+
       - name: Run dual zero-float Python Fraction verifiers + 16 adversarial controls
         run: |
           python3 -I -B verify.py --dump-witness /tmp/ci_witness.json --controls

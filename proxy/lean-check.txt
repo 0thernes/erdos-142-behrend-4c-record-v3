@@ -1,0 +1,4 @@
+'Proxy.stronger_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proxy.child_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proxy.isolated_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proxy.separating_test' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -8,3 +8,7 @@
 /erratum/*.pdf binary
 /README.md text eol=lf
 /CHECKSUMS.sha256 text eol=lf
+/proxy/* text eol=lf
+/proxy/*.pdf binary
+/verify.py text eol=lf
+/verify_independent.py text eol=lf

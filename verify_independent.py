@@ -1,24 +1,11 @@
 #!/usr/bin/env python3
-"""Zero-shared-code, zero-`math`, zero-float blind independent verifier for Entry 4c (C_4c < 2.505332199).
+"""Exact rational checks of the finite Entry 4c signed-memory witness.
 
-Imports ZERO code from `verify.py` and ZERO functions from `math`.
-Reads `witness_n73728.json`, confirms canonical SHA-256, and independently verifies:
-  1. All parameter, domain, marked-memory legality (h_m(t) >= -kappa*x_min), plateau cancellation,
-     quadratic slope-envelope concavity/monotonicity, signed Psi_{chi,+-} positivity, chord allowance,
-     and sigma-asymmetric marked concavity Phi''(t) < 0 inequalities directly in `fractions.Fraction`.
-  2. All 67,915 ordinary grid-node inequalities R_B^* W(x_i) >= Lambda * W(x_i) using a completely
-     independent direct cellwise antiderivative evaluator (no integer-scaled `rows` precomputation).
-  3. All continuum witness checks: 3/20 <= W, H <= 1, 0 <= Delta_H <= 1/25,000, cellwise |W'| <= 108/100,
-     W, H >= 4/5 on [1/4, 5/6], jump-cell lower bounds W(x_{U,jump}) >= 2/5 and W(x_dagger) >= 3/4,
-     quadratic slope 0 <= W'(s) <= b0 + b1*s + b2*s^2 across [A_lo, A_hi], linear S-proxy across all
-     exact breakpoints of [A_lo, A_hi], signed linear-density chi bounds across all exact breakpoints
-     of [A_r - kappa, A_r + kappa], x_* jump elimination, x_dagger jump <= 1e-6, and H' <= 1/64.
-  4. All 19 mark knot inequalities G_hat(t_k) >= lam * H(t_k) using exact cellwise primitives and
-     exact degree-5 Boole rational quadrature on every kink-split subinterval (algebraically exact for
-     every polynomial integrand of degree <= 5!), reproducing floor(10^12 * G_hat(T)) bit-for-bit.
-  5. Exact 24-term atanh rational log conversion certifying C_4c < 2.505332198190 < 2.505332199
-     and C_nat < 2.085825874086 < 2.085825875.
-  6. 8/8 blind adversarial negative controls (all rejected cleanly).
+For lambda = 580518449 / 1000000000 the fixed-rate conversions satisfy
+    sqrt(8 * log_2(1/lambda)) < 2.505332198192
+    sqrt(8 * ln(1/lambda))    < 2.085825874087
+The continuous estimates and the passage to integer sets remain under review.
+See proxy/README.md and erratum/README.md for the two distinct corrections.
 
 Usage:
     python3 -I -B verify_independent.py --witness witness_n73728.json --controls
@@ -288,7 +275,9 @@ def blind_verify(
     quad_sag = abs(kappa * p2) / (8 * lam * (abs(g) * n) ** 2)
     res_S = max(abs(eval_S(s) - (alpha0 + alpha1 * s)) for s in s_bpts) + quad_sag
     check(res_S / (2 * lam) <= eps_p, "eps_pos")
-    check((res_S + kappa * (max(eps_p, eps_n) * abs(A_lo) + c_cub * kappa * kappa * A_lo * A_lo)) / (2 * lam) <= eps_n, "eps_neg")
+    # Keep the scale linear for the epsilon loss and quadratic for the cubic loss.
+    scale = kappa * abs(A_lo)
+    check((res_S + max(eps_p, eps_n) * scale + c_cub * scale**2) / (2 * lam) <= eps_n, "eps_neg")
 
     A_r = g * r + lo
     W_r = eval_W(A_r)
@@ -497,7 +486,7 @@ def blind_verify(
         print(f"  ordinary_nodes_checked = {first + 1} (ALL PASS)")
         print(f"  mark_knots_checked     = {pieces + 1} (ALL PASS)")
         print(f"  floor(10^12 * G_hat(T))= {res['floor_1e12_G_hat_T']}  (min knot ratio = {res['min_knot_ratio']})")
-        print(f"  C_4c  < 2.505332198192 < 2.505332199   |   C_nat < 2.085825874087 < 2.085825875")
+        print(f"  Fixed-rate conversion < 2.505332198192 < 2.505332199   |   Natural-log conversion < 2.085825874087 < 2.085825875")
     return res
 
 

@@ -1,25 +1,11 @@
 #!/usr/bin/env python3
-"""Zero-float pure-stdlib exact rational certifier for Entry 4c (Behrend constant):
-    lambda = 580,518,449 / 1,000,000,000 = 0.580518449
-    C_4c   <= sqrt(8 * log_2(10^9 / 580,518,449)) < 2.505332199  (12-dec: 2.505332198190)
-    C_nat  <= sqrt(8 * ln(10^9 / 580,518,449))    < 2.085825875  (12-dec: 2.085825874086)
+"""Exact rational checks of the finite Entry 4c signed-memory witness.
 
-Four synergistic structural & analytic breakthroughs beyond Donahue PR #932 (2.505332346*)
-and Kawane PR #865 (2.505332492*):
-  1. Nonzero marked-state memory h'(x, t') = sigma' * h_m(t') with h_m(t') = 2*c0*(1 - t'/T),
-     c0 = -9/20,000 = -0.00045 (strictly above -kappa * x_min / 2, preserving Lemma 1 & Lemma 2),
-     giving marked asymmetric lower floor p_min(sigma, t) = sigma * c0 * (1 - t/T).
-  2. Exact localized chi-support + signed linear-density chi-triangle Psi_{chi,+-}(s, h):
-     - Exact zero chi-penalty on x <= x_* (low) and 0 < x <= x_{dagger,+} (high);
-     - Tighter signed midpoint densities W(u) <= W(A_r) + M_{chi,+}(u - A_r) (h > 0) and
-       W(u) <= W(A_r) - m_{chi,-}(A_r - u) (h < 0);
-     - Complete elimination of the 9/40,000 upward derivative jump at x_* (f_h(r^-) >= f_h(r^+)),
-       allowing chord allowance Lambda - lambda = 8e-10 at n = 73,728.
-  3. Quadratic concave slope envelope 0 <= W'(s) <= b0 + b1*s + b2*s^2 (b2 < 0, M'(s) >= 0)
-     on [A_lo, A_hi], yielding exact quadratic Q_+(s), Q_-(s) (33x tighter at A_lo).
-  4. Jointly optimal grid parameters at n = 73,728 (j0 = 27,172, j1 = 31,050, q = 666 = 18*37,
-     kappa = 7/1,000, d0 = 27/12,500, c0 = -9/20,000) with decoupled marked boundary
-     0 <= Delta_H = H(0^+) - W(1/(2B)) <= 1/25,000 and closed-form concavity Phi''(t) < 0.
+For lambda = 580518449 / 1000000000 the fixed-rate conversions satisfy
+    sqrt(8 * log_2(1/lambda)) < 2.505332198192
+    sqrt(8 * ln(1/lambda))    < 2.085825874087
+The continuous estimates and the passage to integer sets remain under review.
+See proxy/README.md and erratum/README.md for the two distinct corrections.
 
 Usage:
     python3 -I -B verify.py
@@ -62,7 +48,7 @@ kappa = Q(7, 1000)
 d0 = Q(27, 12500)           # 0.00216
 c0_m = Q(-9, 20000)         # -0.00045 (marked memory h_m(t) = 2*c0_m*(1 - t/T))
 
-lam = Q(580518449, 10**9)       # CERTIFIED lambda = 0.580518449
+lam = Q(580518449, 10**9)       # FINITE WITNESS lambda = 0.580518449
 aux = Q(5805184498, 10**10)     # Lambda = 0.5805184498 (Lambda - lam = 8e-10)
 unit = step * 10**15            # 37 * 10^15 (divisible by step = 37)
 TURNS = 100
@@ -706,7 +692,8 @@ def build_and_verify(
 
     eps_pos_needed = res_S_exact / (2 * lam_v)
     eps_max = max(eps_p_v, eps_n_v)
-    eps_neg_needed = (res_S_exact + kappa * (eps_max * abs(A_lo) + c_cub * kappa * kappa * A_lo * A_lo)) / (2 * lam_v)
+    # After normalizing by |h_child| the last term has two powers of kappa in total.
+    eps_neg_needed = (res_S_exact + kappa * (eps_max * abs(A_lo) + c_cub * kappa * A_lo * A_lo)) / (2 * lam_v)
     need(eps_pos_needed <= eps_p_v, "signed eps_pos bound failed")
     need(eps_neg_needed <= eps_n_v, "signed eps_neg bound failed")
 
@@ -811,14 +798,14 @@ def build_and_verify(
         "_h_knots": h_knots,
     }
     if verbose:
-        print(f"CERTIFIED lambda = {lam_v} = {result['lam_dec']}  (aux = {aux_v}, elapsed = {elapsed:.2f}s)")
+        print(f"FINITE WITNESS lambda = {lam_v} = {result['lam_dec']}  (aux = {aux_v}, elapsed = {elapsed:.2f}s)")
         print(f"  floor(10^12 * G_hat(T)) = {result['floor_1e12_G_hat_T']}  (min knot ratio = {result['min_knot_ratio']})")
         print(f"  Delta_H = {result['delta_H']} <= 0.000040  |  max H' = {result['max_H_slope']} <= 0.015625")
         print(f"  S-proxy residual = {result['res_S_exact']}  (eps_pos_need = {result['eps_pos_needed']}, eps_neg_need = {result['eps_neg_needed']} <= 0.000028)")
         print(f"  chi bounds: c0p={result['c0p_need']}<=0.21656, c1p={result['c1p_need']}<=0.4115, c0m={result['c0m_need']}<=0.21656, c1m=0.4046<={result['c1m_need']}")
         print(f"  x_* jump ELIMINATED (f_h(r^-) >= f_h(r^+))  |  x_dagger jump = {result['dag_jump']} <= 0.000001")
-        print(f"  C_4c  <= sqrt(8*log_2(1/lam)) < {result['c4c_ub_12']} < {result['c4c_ub_9']}  (< 2.505332200!)")
-        print(f"  C_nat <= sqrt(8*ln(1/lam))    < {result['cnat_ub_12']} < {result['cnat_ub_9']}")
+        print(f"  Fixed-rate conversion = sqrt(8*log_2(1/lam)) < {result['c4c_ub_12']} < {result['c4c_ub_9']} (fixed rate)")
+        print(f"  Natural-log conversion = sqrt(8*ln(1/lam))    < {result['cnat_ub_12']} < {result['cnat_ub_9']}")
         print(f"  witness_sha256 = {witness_sha256}")
     return result
 
@@ -908,7 +895,8 @@ def verify_existing_witness(
     quad_sag = abs(kappa * p2) / (8 * lam_v * (abs(g) * n) ** 2)
     res_S_exact = max(abs(eval_S(s) - (alpha0 + alpha1 * s)) for s in break_pts) + quad_sag
     need(res_S_exact / (2 * lam_v) <= eps_p_v, "signed eps_pos bound failed")
-    need((res_S_exact + kappa * (max(eps_p_v, eps_n_v) * abs(A_lo) + c_cub * kappa * kappa * A_lo * A_lo)) / (2 * lam_v) <= eps_n_v, "signed eps_neg bound failed")
+    # The same normalized penalty as in build_and_verify.
+    need((res_S_exact + kappa * (max(eps_p_v, eps_n_v) * abs(A_lo) + c_cub * kappa * A_lo * A_lo)) / (2 * lam_v) <= eps_n_v, "signed eps_neg bound failed")
 
     A_r = g * r + lo
     W_r = eval_W(A_r)
@@ -965,7 +953,7 @@ def run_controls(w_ord: list[int], h_knots: list[int]) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Zero-float exact rational certifier for C_4c < 2.505332199.")
+    ap = argparse.ArgumentParser(description="Exact rational checks of the finite signed-memory witness.")
     ap.add_argument("--dump-witness", type=str, default=None, help="Dump canonical JSON witness.")
     ap.add_argument("--controls", action="store_true", help="Run all 8 adversarial negative controls.")
     args = ap.parse_args()

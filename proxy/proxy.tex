@@ -1,0 +1,106 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Normalizing the negative-child loss in the signed-memory tower},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\eps}{\varepsilon}
+\title{Normalizing the negative-child loss\\in the signed-memory tower}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The linear proxy estimate in the signed-memory Behrend construction
+has an extra factor of $\kappa$ in its last term. We derive the
+coefficient directly from the child displacement. The fixed witness
+satisfies the stronger inequality with slack exceeding $8.554\cdot10^{-7}$.
+A rational test separates the two thresholds. This correction
+addresses one estimate in the construction.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 68V15.
+
+\section{Introduction}
+The unmarked profile in the v3 construction~\cite{source} uses two
+penalties that are linear in the magnitude of negative memory.
+The third condition of its quadratic envelope proposition must bound
+their contribution per unit displacement. The independent endpoint
+correction~\cite{endpoint} concerns the value of the parent profile
+at a cutoff. Here the child coordinate lies in a negative interval.
+
+\section{Preliminaries}
+Take $s>0$, $\kappa=7/1000$, $h'=-\kappa s$, and a child
+coordinate $y\le 0$ with $|y|\le u=250127/621000$.
+Write $c=c_{\mathrm{cub}}>0$, $\lambda=580518449/10^9$ and
+$\eps=\max(\eps_+,\eps_-)$. Let $d$ denote the signed residual
+of the linear approximation to $S$ at $y$, with $|d|\le\rho$.
+The penalties in question have sum
+\[
+ D(y,h')=\eps_-\kappa|y|\,|h'|+c\kappa^2 y^2|h'|.
+\]
+We exclude the quadratic and localized terms from $D$.
+Only the two displayed terms and the residual enter this calculation.
+
+\begin{proposition}
+A sufficient upper bound on the normalized contribution
+$(|d|\,\kappa s+D(y,h'))/(2\lambda\kappa s)$ is
+\[
+ T_2=\frac{\rho+\eps\kappa u+c\kappa^2u^2}{2\lambda}.
+\]
+For the fixed witness with $\eps_+=\eps_-=28/10^6$, this bound
+is strictly less than $\eps_- - 8554/10^{10}$.
+\end{proposition}
+
+\clearpage
+\section{Proof and exact comparisons}
+\begin{proof}
+Since $|h'|=\kappa s>0$, division by $\kappa s$ leaves
+$\eps_-\kappa |y|+c\kappa^2y^2$. Applying the three bounds on
+$|d|$, $|y|$, and $\eps_-$ gives $T_2$. At $s=0$ the undivided
+loss vanishes and no division is needed. With the parameters of
+the witness the exact inputs are
+\begin{align*}
+ c &= \frac{1609135763361572331541721391100000}
+ {4078858350579578221990740536043207},\\[3pt]
+ \rho &= \frac{116361267613999753392476425433639567413777217}
+ {4111587363591604280352806522756215603200000000000}.
+\end{align*}
+For comparison write $T_3$ for the printed test, obtained by
+replacing $\kappa^2$ by $\kappa^3$ in the last term. Rational
+cross multiplication gives
+\[
+ T_3 < 26/10^6 < T_2 < 28/10^6 - 8554/10^{10}.
+\]
+The strict gap $T_2-T_3=c\kappa^2(1-\kappa)u^2/(2\lambda)$
+persists even though the chosen witness passes both tests.
+\end{proof}
+
+\section{Lean verification and numerical replay}
+The accompanying \texttt{Proxy.lean} uses Lean 4.35.0 and
+\texttt{Std}. The theorem \texttt{child\_normalized} proves the
+division identity for rational inputs at the pinned parameters.
+The theorem \texttt{isolated\_loss} bounds the undivided loss for
+every admissible rational residual. Theorems \texttt{stronger\_test}
+and \texttt{separating\_test} check the strict rational comparisons.
+The real-variable calculation above uses only the ordered field laws.
+The residual bound is an input to Lean. The two Python verifiers
+evaluate it over breakpoints with a quadratic interpolation allowance.
+The regression keeps $\eps_+$ fixed and lowers only $\eps_-$ to
+$26/10^6$, so $\eps$ is unchanged.
+
+This unrefereed, AI-assisted correction leaves the remaining
+continuum estimates, height argument and extraction of integer
+sets to separate verification. It claims no new extremal constant.
+
+\begin{thebibliography}{9}
+\bibitem{source} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/blob/eccc7982d36b3aa983d516314a73572f1943ba01/paper/main.tex#L148-L168}{Signed-memory Behrend construction, v3},
+16 December 2026, ansatz and proxy condition.
+\bibitem{endpoint} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/releases/tag/v1.0.2}{A cutoff correction for the signed-memory Behrend tower},
+17 December 2026.
+\end{thebibliography}
+\end{document}
