@@ -1,0 +1,141 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.98in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,71,91}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdfauthor={Alexander Stephen Donahue},pdftitle={A sharp volume bound for paired windows}]{hyperref}
+\newcommand{\R}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rc}{\rho_{\rm c}}
+\newcommand{\ec}{\varepsilon_{\rm c}}
+\newcommand{\qc}{q_{\rm c}}
+\newtheorem{thm}{Theorem}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+{\color{ink}\small\textsc{Three-term progressions \quad / \quad Transfer operators \quad / \quad 17 December 2026}}
+\par\medskip
+{\huge\bfseries A sharp volume bound for paired windows\par}
+\medskip
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington \qquad
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+
+\medskip
+\textbf{Abstract.}
+We pair the reflected coordinate $y$ with the direct coordinate $-y/2$ in a relaxation of the two-regime tower of Lewis. The resulting optimal growth rate is $(6+\sqrt{105})/24$ under exact selector cancellation. If we allow the weighted selector sum to increase to $\eps$, the first tolerance at which the relaxed model can reach $1/\sqrt 2$ is precisely $\sqrt 2-3/4$. Two-state examples attain both endpoints. The second example violates the original selector constraint. It supplies no progression-free integer construction.
+
+{\small\textbf{MSC 2020.} 11B25, 11B30, 47B65.}
+
+\section{Introduction and preliminaries}
+For the usual torus-to-integer lower bound on $r_3(N)$, the volume rate $\lambda$ yields a base-two coefficient $\sqrt{8\log_2(1/\lambda)}$ only when the separate arithmetic and geometric arguments apply. Coefficient $2$ thus requires $\lambda\ge1/\sqrt 2$. We isolate a necessary condition for reaching that rate. The earlier estimates in \cite{J} used restrictions on nonpositive states at specified depths. Here a constraint between children replaces those restrictions.
+
+A state has direct and reflected widths $d,r$ and a real selector $z$. Assume
+\begin{equation}
+0\le d,r\le1,\quad r\le2d,\qquad
+\begin{cases}
+ d\le 7/6+z & (r=0),\\
+ r\le 1/6+2z & (r>0).
+\end{cases}\label{row}
+\end{equation}
+The operator is the sum of a single-child term and a paired term,
+\begin{equation}
+ \R f=(d/2-r/4)\,\mathbb E_0 f(U)
+       +(r/4)\,\mathbb E_1\bigl[f(D)+f(R)\bigr].
+ \label{op}
+\end{equation}
+The averages may depend on the state. Whenever $r>0$, each pair has
+\begin{equation}
+                     2z_D+z_R\le\eps.\label{couple}
+\end{equation}
+There are no other conditions between states. For $0\le f\le1$, measure growth by $\limsup_n\|\R^n f\|_\infty^{1/n}$. The optimum refers to the supremum over all these systems and initial profiles. State space may include history.
+
+\newpage
+\section{An exact bound and an extremizer}
+\begin{thm}
+At $\eps=0$ the optimum of \eqref{row}--\eqref{couple} equals
+\[
+                   \rho_*=\frac{6+\sqrt{105}}{24}=0.6769562819\ldots .
+\]
+\end{thm}
+\begin{proof}
+Take $2/3\le q\le1$, $\rho=1/2+q/4$ and $V=d/2+qr/4$. Three affine upper bounds suffice,
+\[
+             V\le \rho,\qquad V\le 7/12+z/2,\qquad
+             V\le \rho-5/48+z/4.
+\]
+The first follows from the width limits. If $r=0$, the second follows from \eqref{row} and the third follows by averaging the second with $V\le1/2$ and using $q\ge2/3$. If $r>0$, then $V\le1/2+r/4\le13/24+z/2$. Also $\rho-V\ge q(1-r)/4\ge(1-r)/8\ge5/48-z/4$.
+
+Apply the second bound on the direct child and the third on the reflected child. Their slopes differ by a factor of two, so \eqref{couple} gives
+\begin{equation}
+ V_D+V_R\le\rho+23/48+\eps/4.\label{cost}
+\end{equation}
+Whenever $V_D+V_R\le\rho(1+q)$, the right side of \eqref{op} with input $V$ is at most $\rho V$. Since $q\R f\le V$, this yields $q\R^n f\le\rho^{n-1}V\le\rho^n$ for $n\ge1$. This argument also covers zero widths, with no division by the price of a state.
+
+Choose $q_*=(\sqrt{105}-6)/6$. Then $q_*\rho_*=23/48$, giving the upper bound. For equality take the two rows below. Each single child and each reflected child is $H$. Each paired direct child is $L$.
+\[
+\begin{array}{c|ccc|cc}
+ &d&r&z& \text{weight to }H&\text{weight to }L\\ \hline
+ H&1&1&5/12&1/2&1/4\\
+ L&23/24&0&-5/24&23/48&0
+\end{array}
+\]
+The only active pair satisfies $2(-5/24)+5/12=0$. The matrix multiplies $(1,q_*)^{\mathsf T}$ by $\rho_*$, proving attainment in the relaxed model.
+\end{proof}
+
+At $\eps=2/5$, the choice $q=103/125$ in \eqref{cost} already gives an upper rate $353/500<1/\sqrt2$. We next locate the exact threshold for the target.
+
+\newpage
+\section{The first tolerance that permits the target}
+\begin{thm}
+The optimum in the paired model is strictly below $1/\sqrt 2$ for every $\eps<\ec=\sqrt 2-3/4$. At $\eps=\ec$ the optimum is exactly $1/\sqrt2$.
+\end{thm}
+\begin{proof}
+Put $t=\max(1/4,\eps)$ and suppose $t\le\ec$. Every pair obeys
+\[
+                       r_D+r_R\le3/4+t.
+\]
+If either width vanishes, this follows from the unit bound. Otherwise $2r_D+r_R\le1/2+2t$ by \eqref{row} and \eqref{couple}. Add $r_R\le1$ and halve. Thus $V_D+V_R\le 1+q(3/4+t)/4$. The preceding induction applies whenever
+\begin{equation}
+             q(1/2+q/4)\ge 1/2+q(t-1/4)/4.\label{test}
+\end{equation}
+Set $\qc=2\sqrt2-2$, $\rc=1/2+\qc/4=1/\sqrt2$. Equality holds in \eqref{test} at $(\qc,\ec)$. If $t<\ec$, take $q=\qc-(\ec-t)/8$. This lies in $[2/3,1]$ and gives $\rho<\rc$. The left side of \eqref{test} minus the right side is
+\[
+ \frac{\ec-t}{8}\left(2\qc-\frac12-\frac{q+\qc}{4}+\frac{t-1/4}{4}\right)\ge0,
+\]
+as $\qc\ge4/5$ and $q,\qc\le1$. This proves the strict assertion with an explicit gap for each fixed tolerance.
+
+At the threshold retain $H$ from Theorem 1. Give $L$ width $d=1$, reflected width $r=\ec-1/4=\sqrt2-1$, and selector $z=(\ec-5/12)/2$. Then $r=1/6+2z$ and both pairs have selector sum $\ec$. With the same child choices the transition matrix is
+\[
+                  \begin{pmatrix}1/2&1/4\\1/2&(\sqrt2-1)/4\end{pmatrix}.
+\]
+Its eigenvector $(1,\qc)^{\mathsf T}$ attains $\rc$, matching the upper bound.
+\end{proof}
+
+\textbf{Interpretation.} These examples specify transitions and weights. At the threshold the required weighted selector sum is strictly positive. Consequently the example does not implement the original zero-sum cancellation. A construction for integers would still need a valid replacement for the carry exclusion, a suitable quantitative height and a valid integer extraction. The tolerance is measured in the coordinates of \eqref{row}. It is not intrinsic to all Behrend constructions.
+
+\newpage
+\section{Connection to the two-regime geometry}
+To check applicability, write $z=bx-2\sigma\delta$ for the effective selector of \cite{L}, with $\sigma=1$ or $-2$. This $z$ differs from the shifted coordinate used in the triple-sum hypothesis there. For $z\le1/2$, the direct and reflected intervals are $[a,u]$ and $[e,-2a]$, with endpoint choices irrelevant for measure, where
+\[
+ a=\max(gx+h,z-1/2)-1/3,\quad
+ u=\min(a+1,z+2/3),\quad e=\min(-2a,2/3-2z).
+\]
+On the preserved domain $[-1/2,5/6]$, put $d=u-a$ and $r=-2a-e$. When $r=0$, the lower endpoint bound $a\ge-1/2$ gives $d\le7/6+z$. When $r>0$, $a<z-1/3$ forces $d=1$, while $a\ge z-5/6$ implies $r\le1$. The reflected upper endpoint is at most $5/6$, giving $r\le1/6+2z$. For $z>1/2$ both intervals are $[-1/3,2/3]$ and the same width conditions hold.
+
+Pair the reflected child at $y$ with the direct child at $-y/2$. This uses exactly the initial direct interval $[a,a+r/2]$. Direct density $1/2$ under the substitution gives density $1/4$ in $y$, equal to the reflected density. The unused direct mass is $d/2-r/4$. This proves \eqref{op}. Both children use common outgoing parameters $b',\delta'$ since the type and class are chosen before branching. Hence
+\[
+       2\bigl(b'(-y/2)-2\delta'\bigr)+(b'y+4\delta')=0.
+\]
+The hypotheses hold at every step, including ordinary children with $\delta'=0$. No regularity assumption on the dependence of the common parameters on the parent is needed beyond measurability. Exact sharpness holds in the larger abstract class. It need not hold for the particular two-regime geometry.
+
+\section{Lean 4 verification architecture}
+The file \texttt{Pair.lean} states the row inequalities, the coupling and the bound-preserving action of normalized averages as explicit hypotheses. The theorems \texttt{general}, \texttt{sharp\_upper} and \texttt{attained\_at\_root} check the induction, sharp upper bound and matching example. Theorems \texttt{below\_cutoff} and \texttt{threshold\_example} check the strict budget and critical construction. The change of variables above and passage from powers to asymptotic rates are paper arguments. No claim about a solution of Erd\H os problem 142 is made.
+
+\begin{thebibliography}{2}\small
+\bibitem{L} Z. J. Lewis, \href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/two-regime-tower}{Two-regime tower, manuscript and verifier}, revision \texttt{d747596743ef}. We use its state and branch formulas.
+\bibitem{J} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/d5b695867cf365f88a5de291e002a742bf8f0b40/studies/two-regime}{Two corrections and a volume barrier for reflected torus towers}, 2026, study 0.1.0.
+\end{thebibliography}
+\end{document}
