@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, certificate, or preprint, please cite it as below."
+message: "Please cite the tested commit and the specific paper or study you use. The corrected verifier and the individual studies have separate releases."
 type: software
 title: "Signed-memory Behrend constructions, v3 corrections and conditional integer extraction"
 version: "1.1.0"

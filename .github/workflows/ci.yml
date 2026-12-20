@@ -7,20 +7,27 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   lean-and-python-verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
 
       - name: Install elan & Lean 4.35.0
         run: |
+          set -euo pipefail
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Build Lean 4.35.0 suite & run leanchecker --fresh + axiom audit + isolated Palomar check
         working-directory: lean
         run: |
+          set -euo pipefail
           lake build
           lake env leanchecker --fresh Solution
           lake env leanchecker --fresh PalomarSolution
@@ -35,10 +42,12 @@ jobs:
           LEAN_PATH="" lean -o /tmp/palomar_iso/PalomarChallenge.olean PalomarChallenge.lean
           rm -rf /tmp/palomar_iso
           printf 'theorem fake : 1 = 2 := by sorry\n' > /tmp/Tamper.lean
-          if lean -DwarningAsError=true /tmp/Tamper.lean; then
+          if lean -DwarningAsError=true /tmp/Tamper.lean > /tmp/tamper.log 2>&1; then
             echo "TAMPER CHECK FAILED TO REJECT SORRY!"
             exit 1
           fi
+          cat /tmp/tamper.log
+          grep -F 'declaration uses `sorry`' /tmp/tamper.log
           rm -f /tmp/Tamper.lean axioms.log
 
       - name: Replay the signed-memory mesh and finite extraction
@@ -64,3 +73,82 @@ jobs:
           python3 -I -B verify.py --dump-witness /tmp/ci_witness.json --controls
           python3 -I -B verify_independent.py --witness /tmp/ci_witness.json --expected-sha256 273f0c2e220721a35fcfe86e580237ee57ccaa78a8995b7ab9031c005ad12fdc --controls
           rm -f /tmp/ci_witness.json
+
+  study-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Fetch the Mathlib revision used in the papers
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 56a005855ea17e0b0958f73ec801ae140b0a1679
+          path: .ci/mathlib
+          persist-credentials: false
+      - name: Install elan and Lean 4.35.0
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the corrections and studies and check theorem dependencies
+        run: python3 -I -B checks/lean_studies.py --cache .ci/mathlib
+
+  study-arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify the complete manifest and the seven study inventories
+        run: |
+          set -euo pipefail
+          python3 -I -B checks/tree.py
+          sha256sum --strict -c CHECKSUMS.sha256
+          python3 -I -B studies/signed-rows/replay.py --sources-only
+          for manifest in studies/*/SHA256SUMS; do
+            (cd "$(dirname "$manifest")" && sha256sum --strict -c SHA256SUMS)
+          done
+      - name: Check the common suffix and the original nineteen knots
+        run: |
+          python3.12 -I -B studies/common-tail/check.py
+          python3.12 -I -B studies/integer-extraction/cancel.py witness_n73728.json --extra
+      - name: Check both witnesses, reflection and parity, then integrate every ordinary row
+        working-directory: studies/two-regime
+        run: |
+          python3.12 -I -B rates/audit.py
+          python3.12 -I -B transfer/certificate.py
+          python3.12 -I -B capacity/check.py
+          python3.12 -I -B geometry/grid.py
+          python3.12 -I -B rates/direct.py
+          git diff --exit-code
+
+  papers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install the LaTeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra lmodern latexmk
+      - name: Compile each tracked manuscript away from the checked-in PDFs
+        run: |
+          set -euo pipefail
+          git ls-files -z '*.tex' > "$RUNNER_TEMP/papers"
+          test -s "$RUNNER_TEMP/papers"
+          while IFS= read -r -d '' source; do
+            echo "Compiling $source"
+            dest=$(mktemp -d)
+            name=$(basename "$source" .tex)
+            (cd "$(dirname "$source")" && latexmk -pdf -interaction=nonstopmode -halt-on-error -no-shell-escape -outdir="$dest" "$name.tex")
+            test -s "$dest/$name.pdf"
+            if grep -Ei 'undefined references|undefined citations|multiply defined labels|Missing character:' "$dest/$name.log"; then
+              exit 1
+            fi
+          done < "$RUNNER_TEMP/papers"

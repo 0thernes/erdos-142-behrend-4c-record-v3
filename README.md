@@ -62,7 +62,30 @@ The [December 16 paper](paper/main.tex) is preserved as a historical source. Rea
 
 The two original verifiers below exercise the historical mesh with the corrected proxy. The [study instructions](studies/signed-transfer/README.md) add the refined mesh, finite alteration and dependency checks.
 
-## Independent Verification Commands
+## Verification by study
+
+The [0.3.0 study package](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/releases/tag/two-regime-study-v0.3.0) combines the original two-regime calculations, paired windows and both carry studies. The [1.1.0 release](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/releases/tag/v1.1.0) adds the conditional transfer. The [ordinary-row correction](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/commit/a92b1513a04f16136eb9276b044c3c01719f4067) came afterward. For review, cite the commit you tested and the relevant study.
+
+The [verification workflow](.github/workflows/ci.yml) runs four jobs. [View the runs](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/actions/workflows/ci.yml) and compare the commit before relying on a result.
+
+| Job | What it checks | Limit |
+| --- | --- | --- |
+| Original suite | Lean solution modules, isolated challenge, rejected placeholder, witness controls and refined mesh | The [challenge template](lean/PalomarChallenge.lean) has six intentional `sorry` placeholders. The [solution](lean/PalomarSolution.lean) is separate. |
+| Standalone Lean | Twelve files under `studies`, `erratum` and `proxy`, with 76 printed dependency reports | Standard axioms including choice are allowed here. The reports cover the named declarations. |
+| Study arithmetic | All seven study manifests, 5,022 suffix examples per construction, original knots with two quadrature rules, joint receipt, residual gain, reflection, parity and all 89,617 ordinary rows | The [upstream comparison](studies/two-regime/README.md#replay-against-the-upstream-reference) is a separate replay. |
+| Manuscripts | Build each tracked LaTeX source in a temporary directory and detect missing references and characters | Typesetting cannot certify mathematical statements. PDF bytes may vary between TeX distributions. |
+
+The [signed-row workflow](.github/workflows/signed-rows.yml) separately compiles 19 modules when the study or its workflow changes on main. The conditional theorem still requires both continuous inequalities.
+
+Run the [standalone checker](checks/lean_studies.py) from the repository root with Python 3.12, Git and elan. Use a clean Mathlib checkout at [56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) with Lean 4.35.0. Omit `--cache` if all imports are already built. The checker builds Carry in a fresh directory before checking Reset.
+
+```bash
+python3 -I -B checks/lean_studies.py --cache PATH_TO_MATHLIB
+```
+
+The common-continuation obstruction assumes a stationary return rule. Applying the abstract recurrence to torus volume is a paper argument. The [signed-memory review](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/issues/1) and the [two-regime review](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/issues/2) track different analytic questions.
+
+## Original witness and solution checks
 
 ```bash
 # 1. Primary zero-float exact Fraction certifier + 8 adversarial negative controls (~68s build + controls)
@@ -92,3 +115,5 @@ lake env lean VerifyAxioms.lean
 ## Reproducible checksums
 
 The repository manifest covers the exact Git bytes of every tracked file apart from the manifest itself. On a checkout without line-ending conversion, run `sha256sum -c CHECKSUMS.sha256` from the root. For the signed-row study, use the standalone [replay instructions](studies/signed-rows/README.md).
+
+Use `python3 -I -B checks/tree.py` to check every Git blob at HEAD, including coverage of the tracked file list. This check ignores local edits. To update the manifest after staging changes, run the checker with `--staged --write`, stage the manifest and verify again with `--staged`.

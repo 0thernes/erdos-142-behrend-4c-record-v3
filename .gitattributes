@@ -19,3 +19,6 @@
 /studies/signed-rows/* text eol=lf
 /studies/signed-rows/*.pdf binary
 /CITATION.cff text eol=lf
+/checks/*.py text eol=lf
+/.github/workflows/*.yml text eol=lf
+/.zenodo.json text eol=lf

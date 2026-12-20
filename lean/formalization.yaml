@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
-  name: 'Nonzero Marked-State Memory, Localized Linear-Density Chi-Support, and Quadratic Concave Envelope Certification for the Behrend Constant (C_4c < 2.505332199)'
-  description: 'Constructive zero-Mathlib Lean 4.35.0 formalization of the generalized sigma-asymmetric carry-exclusion and nonzero marked-state memory lemmas (h_m(t) = 2*c0*(1 - t/T) >= -kappa*x_min), quadratic concave slope-envelope integration bounds, signed linear-density chi-midpoint identities, exact x_* upward-jump elimination, all 34 rational geometry/chord/concavity inequalities at n = 73,728 (Lambda - lambda = 8e-10), and exact 10-term atanh Taylor logarithm conversion certifying C_4c < 2.505332199 < 2.505332200 and C_nat < 2.085825875 for lambda = 580518449/1000000000. All 6 Palomar target theorems in PalomarSolution.lean (matched byte-for-byte against zero-import PalomarChallenge.lean) depend strictly on [propext, Quot.sound] with zero Classical.choice, zero sorry in proofs, and zero native_decide; paired with dual zero-shared-code zero-float Python Fraction verifiers (16/16 adversarial controls rejected).'
+  name: 'Signed memory in the Behrend construction for three-term progression-free sets (original Lean suite)'
+  description: 'The six Palomar targets cover carry exclusion, memory constraints, signed algebra and rational comparisons for fixed parameters. The historical names of two targets describe the motivating application. The comparisons concern explicit constants and do not establish priority or an asymptotic result.'
   authors:
   - Alexander Stephen Donahue
   responsible_maintainers:
@@ -29,7 +29,7 @@ sources:
   type: original-proof
   relationship: other
   author_endorsement: participated
-  note: Unrefereed preprint and constructive zero-Mathlib Lean 4.35.0 formalization; discrete carry-exclusion, marked-memory safety, quadratic signed reduction, geometry/chord/concavity, and log conversion are Lean-checked, 73,728-bin rational integration is dual zero-float Python Fraction-checked, and continuous Fubini/Green-Wolf steps are prose-checked as in [Gu2026].
+  note: 'Historical manuscript. Read the strict negative-memory cutoff in erratum/ and the corrected normalized loss in proxy/ with this source. The later studies give separate arguments for integer extraction.'
 - title: 'Three-term progression-free sets keeping the state of the previous row'
   authors:
   - Alex Gu
@@ -38,7 +38,7 @@ sources:
   relationship: background
   author_endorsement: not-contacted
 status:
-  scope: '6 constructive zero-Mathlib Lean 4.35.0 Palomar target theorems (26 audited declarations strictly in [propext, Quot.sound], zero Classical.choice, zero sorry, zero native_decide) certifying C_4c < 2.505332199 and C_nat < 2.085825875. Continuous Fubini/Green-Wolf measure-theoretic transfer is prose-checked; Erdos Problem #142 remains open.'
+  scope: 'The 26 declarations in VerifyAxioms.lean include six completed Palomar targets. Counts refer to the solution and its dependencies. The separate PalomarChallenge.lean template has six intentional placeholders. Numerical integration, the analytic comparison and transfer to integers are outside these targets. Later standalone proofs have separate dependency reports.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -68,12 +68,12 @@ status:
   - declaration: Behrend4cV3.Palomar.target_world_record_beats_all_and_conversion
     file: PalomarSolution.lean
     sorry_count: 0
-    axioms: *id001
+    axioms: []
     comparator_config: comparator.json
   - declaration: Behrend4cV3.Palomar.target_geometry_marked_memory_chord_and_concavity
     file: PalomarSolution.lean
     sorry_count: 0
-    axioms: *id001
+    axioms: []
     comparator_config: comparator.json
 automation:
   methods:
@@ -84,7 +84,7 @@ automation:
     - Gemini (Antigravity)
     framework: Antigravity
     tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, dual zero-shared-code exact stdlib Python Fraction verifiers, Tectonic AMS-LaTeX.
-  notes: AI-assisted research and formalization under human direction; all 26 declarations strictly constructive [propext, Quot.sound] with zero sorry and zero custom axioms.
+  notes: 'AI assistance was used under human direction. The original suite audits only the declarations named in VerifyAxioms.lean.'
 review:
   status: self-assessed
-  notes: Not externally peer reviewed. Verified via Lean 4.35.0, lake env leanchecker --fresh, isolated PalomarChallenge compile check, official Palomar Preflight CI, dual zero-shared-code Python Fraction verifiers (16/16 negative controls rejected), and clean-room Ubuntu GitHub Actions CI.
+  notes: 'Unrefereed. See the verification workflow at the tested commit for replay status. Palomar Preflight is a separate manual workflow.'
