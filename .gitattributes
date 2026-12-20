@@ -16,3 +16,6 @@
 /paper/main.tex text eol=lf
 /witness_n73728.json -text
 /dist/* binary
+/studies/signed-rows/* text eol=lf
+/studies/signed-rows/*.pdf binary
+/CITATION.cff text eol=lf

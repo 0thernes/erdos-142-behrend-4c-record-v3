@@ -1,4 +1,17 @@
-# Behrend 4c v3 · Signed memory, cutoff and proxy corrections
+# Behrend 4c v3 · Signed memory and conditional integer extraction
+
+**20 December 2026 · [Signed row towers](studies/signed-rows/README.md)** · [Paper](studies/signed-rows/SignedTransfer.pdf) · [LaTeX](studies/signed-rows/SignedTransfer.tex) · [Lean](studies/signed-rows/Reduced.lean) · [Replay](studies/signed-rows/replay.py)
+
+The conditional Lean theorem gives the eventual integer bound with base-two coefficient $2.505332199$ from two continuous row inequalities at $0.580518449$. Both tests are explicit arguments. Closing them for the corrected v3 candidate remains [open for review](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/issues/1). The 19-module development uses Mathlib and classical choice, separately from the original Lean suite. No optimality or peer-review claim is made.
+
+| Evidence | What it establishes |
+|---|---|
+| [Cutoff](erratum/README.md) and [proxy](proxy/README.md) | Corrections to use with the preserved historical manuscript |
+| [Finite comparisons](studies/signed-transfer/README.md) | Rational checks at specified nodes and knots |
+| [Written extraction](studies/integer-extraction/README.md) | Argument for the particular candidate, including comparison between knots |
+| [Formal transfer](studies/signed-rows/Catalogue.lean) | The implication for an arbitrary valid profile, with the two-test [sufficient criterion](studies/signed-rows/Reduced.lean) |
+
+## Related studies and corrections
 
 **Integer extraction · study 1.0.0.** The [new technical supplement](studies/integer-extraction/README.md) gives a [written argument](studies/integer-extraction/Transfer.pdf) for the corrected signed v3 witness through the integer bound $C_{4c}<2.505332198192$. An exact verifier checks the finite inputs, and Lean checks ten algebraic implications. The continuous comparison, geometric argument and sampling step remain under [review](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/issues/1). The earlier reports below retain their original scope.
 
@@ -19,10 +32,11 @@
 For the fixed rate $0.580518449$, the conversion lies strictly between 2.505332198191 and 2.505332198192. This gives no lower bound on the global constant. The new study gives the argument for passing from this witness to integers. The [Tao project snapshot](https://github.com/teorth/optimizationproblems/blob/e6cbdb9034b52774f4c79b1dab990a5b2ba7a340/constants/4c.md) marks the entry with an asterisk. The [two-regime preprint by Lewis](https://github.com/ZachL111/erdos-142/tree/29393e1f42d1cdb228e50ca50c3a28eb05492c03/two-regime-tower) separately reports 2.505331886. Neither report establishes optimality.
 
 **Author:** Alexander Stephen Donahue ([ORCID `0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648))  
-**Affiliation:** Independent Researcher, Spokane, Washington, USA  
-**Contact:** `0_0@0thernes.art`
+**Affiliation:** Independent Researcher, Spokane, Washington, USA
 
-## Integer bounds in the signed-memory preprint
+## Proposed integer bounds in the signed-memory preprint
+
+The displayed integer bounds depend on the full continuous comparison. The exact decimal conversion of the fixed rate can be checked separately.
 
 $$
 \lambda = \frac{580{,}518{,}449}{1{,}000{,}000{,}000} = 0.580518449,
@@ -44,7 +58,7 @@ The following comparisons use earlier fixed rates.
 
 ## What changed in the proof
 
-The [December 16 paper](paper/main.tex) is preserved as a historical source. Read the [current proof](studies/signed-transfer/Transfer.tex) for the signed comparison and the extraction. A cancellation in the constant part of the profile isolates the dependence on the incoming memory. The new marked interpolation uses an upper curvature bound of 100 on each smooth piece. It requires no global concavity assumption.
+The [December 16 paper](paper/main.tex) is preserved as a historical source. Read the [written argument](studies/signed-transfer/Transfer.tex) for the signed comparison and the extraction. A cancellation in the constant part of the profile isolates the dependence on the incoming memory. The new marked interpolation uses an upper curvature bound of 100 on each smooth piece. It requires no global concavity assumption.
 
 The two original verifiers below exercise the historical mesh with the corrected proxy. The [study instructions](studies/signed-transfer/README.md) add the refined mesh, finite alteration and dependency checks.
 
@@ -77,4 +91,4 @@ lake env lean VerifyAxioms.lean
 
 ## Reproducible checksums
 
-The current manifest uses Git blob bytes. Six original Lean and metadata entries were hashed after Windows line-ending conversion. Their Git content is unchanged. On a fresh checkout, run `sha256sum -c CHECKSUMS.sha256` from the repository root.
+The repository manifest covers the exact Git bytes of every tracked file apart from the manifest itself. On a checkout without line-ending conversion, run `sha256sum -c CHECKSUMS.sha256` from the root. For the signed-row study, use the standalone [replay instructions](studies/signed-rows/README.md).

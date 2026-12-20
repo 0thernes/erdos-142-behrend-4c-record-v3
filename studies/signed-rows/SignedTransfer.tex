@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{3em}
+\title{Signed row towers and the integer Roth number\\
+\large Formal transfer with an explicit profile hypothesis}
+\author{Alexander Stephen Donahue\\\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{20 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the signed-memory rows of the corrected Behrend construction,
+we prove in Lean that a bounded nonzero subsolution at rate
+$580518449/10^9$ implies the proposed eventual lower bound with
+base-two coefficient $2.505332199$. The argument tracks a dilation
+of the coordinates to handle the noninjective high branch.
+The hypothesis is a continuum inequality. The formal transfer
+can be checked independently of the numerical witness.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 11B30, 28C10.
+\section{Introduction}
+Let $r_3(N)$ denote the largest size of a subset of
+$\{0,\ldots,N-1\}$ without a nonconstant three-term arithmetic
+progression. Translation identifies this with the usual definition
+on $\{1,\ldots,N\}$. We use the corrected signed tower \cite{v3},
+following the row construction of Gu \cite{gu} and the shell method
+of Green and Wolf \cite{gw}. A tower of positive measure can contain
+progressions. Our conclusion is about integer subsets after extraction.
+\begin{theorem}\label{th}
+Let $\rho=580518449/10^9$. If the operator defined below has a
+profile $0\le F\le1$, positive at some state and satisfying
+$\rho F\le\mathcal LF$ at every state, then for all sufficiently large $N$
+\[
+ r_3(N)\ \ge\ N\,2^{-2.505332199\sqrt{\log_2 N}}.
+\]
+\end{theorem}
+This is \texttt{ScaledGW.catalogue} in the Lean companion.
+The bound and positivity are part of the input structure
+\texttt{Profile}. The theorem does not assert its existence.
+
+\section{Preliminaries and exact row operator}
+Use $s=(z,\sigma,t,h)$, $x=z-\sigma t$, $B=2048/1725$,
+$g=B-9216/6793$, $T=37/3450$ and $\kappa=7/1000$.
+Put $\delta(t)=(27/12500)(1-t/T)$ for $t>0$ and zero otherwise, and set
+\begin{align*}
+ e&=Bz-(Bt+2\delta(t))(\sigma+3x),&
+ t'&=\max(0,\min(T,e-1/2)),\\
+ a&=\tfrac12\max(h-g\sigma t,\min(T,e-1/2)-gz),&
+ b&=\min(a+3/4,1/2+(e-gz)/2).
+\end{align*}
+For $t'=0$ set $m=-\kappa x$. Otherwise set
+$m=\max(-\kappa x,-(9/10000)(1-t'/T))$. On the unit circle
+choose the representative $w\in(-1/8,7/8]$. A row is live if
+$a<w<b$ and $w\ne a+1/2$. The next state is
+\[
+ S_s(w)=\begin{cases}
+ (gz+2w-1/3,1,t',m)&w<a+1/2,\\
+ (-2gz+8/3-4w,-2,t',-2m)&w>a+1/2 .
+ \end{cases}
+\]
+Then $(\mathcal LF)(s)$ is the lower Lebesgue integral over the
+circle of $F(S_s(w))$ on live rows and zero elsewhere. The formal
+proof uses the extended nonnegative reals. One may extend candidate
+profiles by zero where no comparison is needed.
+
+\section{Proof of the formal transfer}
+Start at depth zero with one coordinate in $(0,1/7)$. Each new
+coordinate imposes liveness and passes the remaining tail unchanged
+on the low branch or as $\tau-2u$ on the high branch, where $\tau$
+has every entry $1/2$. The domain at depth $n$ has $n+1$ coordinates.
+The two tail maps preserve Haar probability by surjectivity of
+multiplication by $-2$ on the torus and invariance under translations.
+Product disintegration yields
+\[
+ V_0(s)=1/7,\qquad V_{n+1}=\mathcal LV_n,\qquad
+ \tfrac17\rho^n F(s)\le V_n(s)\le\tfrac17 .
+\]
+The lower bound follows by induction and monotonicity, and the upper
+bound follows from the unit total mass. This calculation is formalized
+in \texttt{Volume} and \texttt{Signed}.
+
+\paragraph{Why the dilation matters.}
+An image distance can be zero when two tails differ by a point of
+order two. Assign the depth-$n$ block the dilation $L=2^n$.
+For triples $X+Z=2Y$, label each row by the binary history of preceding
+branches. When the labels agree, the affine tail transformations
+preserve the progression equation and the lifted row difference
+$w_i(X)+w_i(Z)-2w_i(Y)$ is an integer. The distance
+$\|L(Z_i-X_i)\|$ is at most $L|w_i(Z)-w_i(X)|$.
+Indeed a high step absorbs the factor of two by the tail map and
+a low step uses $\|2v\|\le2\|v\|$.
+Equal preceding rows give equal labels. Under this stronger premise
+the lifted difference lies in $(-1,2)$. The excluded value $-1$
+would force the low, high, low pattern and hence a sum of three
+transformed tails equal to $\tau$. The signed carry invariant
+propagates that obstruction to the seed, where a sum of three
+numbers in $(0,1/7)$ cannot be $1/2$ modulo one. The algebra and
+induction are in \texttt{Rows}, \texttt{Encoder}, \texttt{Lift}
+and \texttt{Aligned}.
+
+\paragraph{From row costs to a shell.}
+Trim the domain to a compact subset on which the rows and labels
+are continuous, retaining more than $F(s)\rho^{n+1}/14$ measure
+at the chosen positive state. On the compact space of progressions
+write $E(p)=p(X)+p(Z)-2p(Y)$. The prefix induction builds a
+nonnegative potential whose energy dominates, for each processed row,
+\[
+ (w_i(X)-w_i(Y))^2+(w_i(Z)-w_i(Y))^2+
+       \|L(Z_i-X_i)\|^2 .
+\]
+At a zero of the earlier energy all preceding rows agree. The
+integer carry of the next row is then zero or one and stays so
+locally by continuity and the discrete labels. The square of the row
+with weight $2+2L^2$ covers the new cost there. On the compact
+remainder a sufficiently large multiple of the old energy covers
+the deficit. This proves the required potential inequality with the
+supremum norm. The proof uses a measurable graph and a compact
+projection in \texttt{TraceBase}, \texttt{Trace} and \texttt{Trim}.
+
+Taking products of the fixed block and selecting a thin potential
+shell bounds the dilated endpoint distance for all surviving
+progressions. In random affine sampling, every nonzero integer
+multiple of the torus step again has Haar law, including the extra
+factor $L$. Thus the small-distance exclusion estimate still applies.
+The block dimension is fixed before the integer limit. Sending it
+to infinity removes the constant loss in volume. The resulting
+natural-log coefficient can be any $c>2\sqrt{2\log(1/\rho)}$.
+The transfer is proved in \texttt{Dilation} and \texttt{Signed}.
+
+\paragraph{Coefficient.}
+For $c_0=2.08582587425$, the terms of orders zero through ten
+in the exponential series at $c_0^2/8$ already sum to more than
+$1/\rho$. Also $\log 2>0.6931471803$ implies
+$c_0<2.505332199\sqrt{\log 2}$. The exact comparisons in
+\texttt{Catalogue} and Mathlib's definition of the Roth number
+complete Theorem~\ref{th}.
+
+\section{Verification boundary}
+The signed-memory witness needs the strict cutoff for negative
+memory and the corrected proxy power in \cite{v3}. The separate
+refined check in \cite{study} uses 67,915 ordinary nodes and 2,305
+marked knots. Node tests alone do not bound rows between nodes.
+The companion \texttt{Marked} verifies the full-width branch
+reduction to a translated integral. The module \texttt{Reduced}
+gives a sufficient test using two functions $f(x,h)$ and $H(t)$
+with values in $[0,1]$ and $f(0,0)>0$. Its ordinary inequality
+compares $\rho f(x,h)$ to the row of the base function for
+$-1/2\le x\le5/6$, $|h|\le7/1000$ and zero outgoing mark.
+The marked inequality compares $\rho^2 H(t)$ to the translated
+row of the extended function for every $0<t\le T$.
+The extension scales the base by $\rho$ at states with zero incoming
+or positive outgoing mark, and takes one row of the base elsewhere.
+The theorem \texttt{reduced\_catalogue} proves that these tests
+imply the claimed bound.
+
+The witness-dependent comparison
+and the passage from discrete samples to the continuous inequalities
+remain outside the formal conclusion. No priority or independent
+referee claim is made. This manuscript is AI-assisted.
+\begin{thebibliography}{9}
+\bibitem{gu} \href{https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/313f0c257094b1c48ebd01b0a9d8598ae73de5a9/behrend-constant/PROOF.md}{Gu, Three-term progression-free sets keeping the state of the previous row}.
+\bibitem{gw} B. Green and J. Wolf, A note on Elkin's improvement of Behrend's construction, 2010.
+\bibitem{v3} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/58dd2b93f7542e5b0a7ea0ac1306016c85e36aa4}{Signed memory v3, including cutoff and proxy corrections}.
+\bibitem{study} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/58dd2b93f7542e5b0a7ea0ac1306016c85e36aa4/studies/signed-transfer}{From the signed-memory witness to sets of integers}.
+\end{thebibliography}
+\end{document}
