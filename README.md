@@ -4,6 +4,8 @@
 
 **Refined mesh and finite extraction · Companion study 1.0.0.** The [companion paper](studies/signed-transfer/Transfer.pdf) proves a one-sided curvature estimate and uses 2,305 marked knots with the same corrected witness. Its [Lean theorem](studies/signed-transfer/Extraction.lean) counts monochromatic triples and returns one progression-free layer for every finite selection. [Reproduce the checks](studies/signed-transfer/README.md). The two arguments share the same construction. The full bound remains under review and has no end-to-end Lean proof.
 
+**Common continuations.** The [terminal-set follow-up](studies/common-tail/README.md) gives an explicit forbidden progression for every common suffix point in the two example attempts. For the stated stationary return rule it bounds the volume rate by (1 + sqrt(2))/4. The result leaves coefficient 2 for integers open.
+
 **Depth-three carry test.** Both extremizers of the paired relaxation fail the [adjacent-window carry test](studies/carry-test/README.md). The resulting upper volume rate is about 0.645285 for the specified stationary model. This bound is independent of the selector. It gives no upper bound on progression-free sets in general.
 
 **Paired windows.** The [sharp bound and two-state examples](studies/paired-windows/README.md) locate the exact tolerance at which a relaxed model first permits a volume rate of 1/sqrt(2). The example at that threshold violates the original selector cancellation. The coefficient 2 for integers remains open.

@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,71,91}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdfauthor={Alexander Stephen Donahue},pdftitle={A common continuation forces a carry in reflected towers}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathcal R}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+{\color{ink}\small\textsc{Three-term progressions \quad / \quad Terminal sets \quad / \quad 17 December 2026}}
+\par\medskip
+{\huge\bfseries A common continuation forces a carry\\[3pt] in reflected towers\par}
+\medskip
+{\large Alexander Stephen Donahue}\\
+Independent Researcher, Spokane, Washington \qquad
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+
+\medskip
+\textbf{Abstract.}
+A pair of two-state volume examples fails an earlier carry test for a particular terminal interval. We prove that changing the terminal set alone cannot repair either example. We treat stationary towers in which the reflected interval and the unpaired part of the direct interval always return to the same state. If the construction excludes carry $-1$, then every child reached through the remaining prefix of that state has no reflected interval and has sharply restricted direct length. The resulting upper volume rate is $(1+\sqrt2)/4$. The test needs only a single accepted continuation point.
+
+{\small\textbf{MSC 2020.} 11B25, 11B30, 47B65.}
+
+\section{Introduction and preliminaries}
+The transfer in \cite{L} uses the two tail maps $X\mapsto X$ and $X\mapsto F(X)=\tau-2X$ on $\T^k$, where $\T=\mathbb R/\mathbb Z$ and $\tau$ is the half vector. The paired relaxation of \cite{P} permits a volume rate $1/\sqrt2$ for certain parameters. The preceding test \cite{C} excludes the corresponding examples with terminal arc $(1/6,1/2)$. Here we drop the terminal-arc assumption and impose a common destination on two types of transition. The latter assumption limits the scope of the theorem.
+
+A row $X$ has offset $p_X$ and consecutive open intervals of lengths $a_X,b_X$ in circle units. Require
+\[
+ 0\le b_X\le a_X\le 1/2,\qquad b_X\le1/4,\qquad b_X>0\ \Longrightarrow\ a_X=1/2.
+\]
+Coordinates below are relative to $p_X$ unless marked as absolute. The direct prefix $(0,b_X)$ takes the unchanged tail to a child depending on the coordinate. The remaining direct interval $U_X=(b_X,a_X)$ takes the unchanged tail to a distinguished state $H$. The reflected interval $R_X=(1/2,1/2+b_X)$ takes $F$ of the tail to $H$. We use no cut points. The rule at a given state is independent of depth. We assume measurable transitions for the volume calculation.
+
+\newpage
+\section{A progression for each continuation}
+Write $h=b_H$. If $h=0$, the only transition from $H$ is direct back to $H$, and its volume rate is at most $1/2$. Suppose $h>0$. For $0<t<h$, write $A=A(t)$ for the direct prefix child of $H$. The next theorem applies to any fixed depth with at least three steps remaining and a nonempty accepted tail at $H$ after those steps.
+\begin{thm}
+If the tower from $H$ excludes nonconstant progressions whose first-coordinate lifts have carry $-1$, then
+\[
+                 b_{A(t)}=0,\qquad a_{A(t)}\le 1/2-h
+                 \qquad (0<t<h).
+\]
+\end{thm}
+\begin{proof}
+Use first-coordinate endpoints $t$ and $w=(3h-t)/2$ and midpoint $m=1/2+(t+w)/2$. Then $h<w<1/2$, $1/2<m<1/2+h$ and $t+w-2m=-1$. The endpoints are distinct modulo one. The three child states in endpoint, endpoint, reflected-midpoint order are $A,H,H$. It suffices to produce three accepted child tails summing to $\tau$. Indeed the midpoint tail can be chosen as half the sum of real lifts of the endpoint tails. Its image under $F$ then agrees with the third child tail modulo one.
+
+At the next coordinate take one unpaired direct branch, one reflected branch and a third branch of either kind, all going to $H$. The three absolute coordinates must sum to $1/2$ modulo one. The following two continuations justify this test.
+
+\textbf{Two reflected choices.} Choose any point of $H$ at the remaining depth. Such a point exists by prefixing the given continuation with a point of $U_H$. For a lift $s$ of this point take $s$ on the direct tail and $(\tau-s)/2$ on each reflected tail. Their sum is $\tau$, and all images agree.
+
+\textbf{One reflected choice.} Suppose the two direct slots go to $H,K$ and the reflected slot goes to $H$, with $b_K=h$. This includes $K=H$. At coordinate three take absolute $x$ in $R_H$, $y$ in $U_K$ and $z$ in $U_H$, adding the respective offsets. We can solve
+\[
+                        2x+2y-z=1/2\pmod1
+\]
+because the open sum interval has length $2h+2(1/2-h)+(1/2-h)=3/2-h>1$. Use $1/2-x-y$ before reflection on the third slot. Its reflected coordinate is $z$ modulo one. For the remaining coordinates take $(\tau-s)/2,s,(\tau-s)/2$ before that reflection, where $s$ is the given continuation at $H$. Their sum is $\tau$, and after the indicated maps all three remaining tails equal $s$.
+
+\newpage
+\textbf{Covering the second coordinate.}
+Consider slots $X,Y,H$ where $(X,Y)$ is either $(A,H)$ or $(H,A)$. Choose $U_X,R_Y$ and then either $U_H$ or $R_H$. For $a_X>b_X$ and $b_Y>0$, the possible absolute sums comprise the open interval starting at
+\[
+                  L=(p_X+b_X)+(p_Y+1/2)+(p_H+h)
+\]
+with length $a_X-b_X+b_Y+1/2$. The cut in the last slot causes no gap because the first two lengths have positive sum. Any length exceeding one forces a carry by the preceding constructions.
+
+If $b_A=0$ and $a_A>1/2-h$, take $(X,Y)=(A,H)$ to obtain length greater than one. If $b_A>0$ and $b_A\ne h$, use the smaller reflected width on $X$ and larger on $Y$. Both direct widths are $1/2$, so again the length exceeds one.
+
+Only $b_A=h$ remains. Use $(A,H)$ in that order. The length is exactly one, so a missed target requires $L\equiv 1/2\pmod1$. At the third slot of this second coordinate, replace its lower endpoint $p_H+h$ by $p_H+t$. This is the original prefix position again. It leads to $A$ by stationarity. Increase the first two slots from their lower endpoints by positive amounts summing to $h-t$. This is possible since their lengths sum to $1/2$. The resulting sum is exactly $L$. The one-reflection continuation applies with $K=A$ since $b_A=h$. Thus this last case also forces a carry.
+\end{proof}
+
+\section{Volume bound}
+Let $v_n$ be the volume from $H$ after $n$ steps, with arbitrary terminal sets of measure at most one. When the preceding conclusion holds, a prefix child returns directly to $H$ in one step, with length at most $1/2-h$. Normalized Haar measure is preserved under $F$. Thus
+\[
+ v_{n+2}\le \tfrac12 v_{n+1}+h(1/2-h)v_n
+             \le \tfrac12 v_{n+1}+\tfrac1{16}v_n.
+\]
+Putting $\rho=(1+\sqrt2)/4$, we have $\rho^2=\rho/2+1/16$. Since $v_0\le1$ and $v_1\le3/4$, induction gives $v_n\le2\rho^n$. This applies whenever the stationary law passes Theorem 1 at a depth with the stated nonempty continuation. In particular a common nonempty terminal set suffices, since one can prepend any number of $U_H$ steps. The numerical upper rate $0.603553391$ falls below $1/\sqrt2$. We make no sharpness claim.
+
+\newpage
+\section{An explicit test for the two volume examples}
+In the two zero-offset proposals of \cite{P}, $h=1/4$. The paired prefix leads to $L$ and the remaining transitions lead to $H$. In the exact-cancellation example $L$ has $(a_L,b_L)=(23/48,0)$. In the critical example $L$ has $(a_L,b_L)=(1/2,(\sqrt2-1)/4)$. In both cases $1/4\in U_L$. For any remaining point $s$ accepted at $H$, write $r=(\tau-s)/2$. The following is a progression in both attempts.
+\[
+\begin{array}{c|ccc}
+ &\text{first}&\text{second}&\text{remaining tail}\\ \hline
+ P&1/8&1/4&s\\
+ Q&23/32&7/16&(s+r)/2\\
+ R&5/16&5/8&r
+\end{array}
+\]
+Indeed $P+R-2Q=(-1,0,0)$ in lifts. The two direct first-coordinate choices lead to $L$ and $H$. The reflected midpoint goes to $H$ with second coordinate $5/8$ modulo one and remaining tail $r$. The endpoint at $L$ goes directly to $H$ with suffix $s$. The other two second-coordinate branches reflect $r$ to $s$. This verifies membership without any assumption on the size or shape of the continuation.
+
+\section{Lean 4 verification architecture}
+The file \texttt{Reset.lean} imports the real interval splitting and floor lemmas of \texttt{Carry.lean}. The declarations \texttt{first}, \texttt{suffix} and \texttt{lift\_third} verify the coordinate identities. Theorems \texttt{sweep}, \texttt{forced} and \texttt{necessary} establish the interval covering result, including the open cut and the unit-length equality case. Theorem \texttt{safe\_growth} proves the finite power bound from an abstract normalized average, the child volume rules and the absence of the explicit collision patterns. The final identity \texttt{arbitrary\_tail\_example} applies componentwise to the displayed progression. Translating this model to torus membership and Haar volumes is a paper argument.
+
+This excludes a specific way to repair the two examples. A different destination for one of the two returning branches, or depth dependence that prevents reuse of the same prefix position, changes the hypotheses. The theorem gives no general upper bound on progression-free integer sets or solution of Erd\H os problem 142.
+
+\begin{thebibliography}{3}\small
+\bibitem{L} Z. J. Lewis, \href{https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/two-regime-tower}{Two-regime tower, manuscript and verifier}, revision \texttt{d747596743ef}.
+\bibitem{P} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/77cc1f3ad953cd31c59484762f92d7220cac6bdc/studies/paired-windows}{A sharp volume bound for paired windows}, 2026.
+\bibitem{C} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/2b1b16733b8226a0ed645401711b328a9c8300fd/studies/carry-test}{A depth-three obstruction for adjacent reflected windows}, 2026.
+\end{thebibliography}
+\end{document}

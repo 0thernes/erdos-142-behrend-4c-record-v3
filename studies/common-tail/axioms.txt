@@ -1,0 +1,7 @@
+'CommonTail.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonTail.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonTail.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonTail.lift_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonTail.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonTail.safe_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonTail.arbitrary_tail_example' depends on axioms: [propext, Classical.choice, Quot.sound]
