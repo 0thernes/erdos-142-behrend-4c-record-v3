@@ -64,6 +64,8 @@ The two original verifiers below exercise the historical mesh with the corrected
 
 ## Verification by study
 
+The [core checker](checks/lean_core.py) compares the running Lean compiler's Git revision with the 4.35.0 release. It checks all [26 named dependency reports](checks/core-axioms.txt) in the original suite. Fifteen use no axioms and eleven use exactly `propext` and `Quot.sound`. These counts exclude the later studies. A valid declaration must compile silently. A placeholder must fail with exactly one `hasSorry` diagnostic at the expected site. Missing imports, extra errors and empty output cannot satisfy that test.
+
 The [0.3.0 study package](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/releases/tag/two-regime-study-v0.3.0) combines the original two-regime calculations, paired windows and both carry studies. The [1.1.0 release](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/releases/tag/v1.1.0) adds the conditional transfer. The [ordinary-row correction](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/commit/a92b1513a04f16136eb9276b044c3c01719f4067) came afterward. For review, cite the commit you tested and the relevant study.
 
 The [verification workflow](.github/workflows/ci.yml) runs four jobs. [View the runs](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/actions/workflows/ci.yml) and compare the commit before relying on a result.
@@ -102,7 +104,8 @@ lake env leanchecker --fresh Solution
 lake env leanchecker --fresh PalomarSolution
 lake env leanchecker --fresh NonVacuity
 lake env leanchecker --fresh AdversarialTests
-lake env lean VerifyAxioms.lean
+python3 -I -B ../checks/test_lean_core.py
+lake env python3 -I -B ../checks/lean_core.py
 ```
 
 ## Honest Verification Boundary & AI Disclosure

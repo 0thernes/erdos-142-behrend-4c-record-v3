@@ -22,3 +22,4 @@
 /checks/*.py text eol=lf
 /.github/workflows/*.yml text eol=lf
 /.zenodo.json text eol=lf
+/checks/core-axioms.txt text eol=lf

@@ -33,22 +33,11 @@ jobs:
           lake env leanchecker --fresh PalomarSolution
           lake env leanchecker --fresh NonVacuity
           lake env leanchecker --fresh AdversarialTests
-          lake env lean VerifyAxioms.lean | tee axioms.log
-          if grep -E "Classical\.choice|sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.log; then
-            echo "FORBIDDEN AXIOM DETECTED!"
-            exit 1
-          fi
+          python3 -I -B ../checks/test_lean_core.py
+          lake env python3 -I -B ../checks/lean_core.py
           mkdir -p /tmp/palomar_iso
           LEAN_PATH="" lean -o /tmp/palomar_iso/PalomarChallenge.olean PalomarChallenge.lean
           rm -rf /tmp/palomar_iso
-          printf 'theorem fake : 1 = 2 := by sorry\n' > /tmp/Tamper.lean
-          if lean -DwarningAsError=true /tmp/Tamper.lean > /tmp/tamper.log 2>&1; then
-            echo "TAMPER CHECK FAILED TO REJECT SORRY!"
-            exit 1
-          fi
-          cat /tmp/tamper.log
-          grep -F 'declaration uses `sorry`' /tmp/tamper.log
-          rm -f /tmp/Tamper.lean axioms.log
 
       - name: Replay the signed-memory mesh and finite extraction
         working-directory: studies/signed-transfer
