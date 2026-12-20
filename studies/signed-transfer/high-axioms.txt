@@ -1,0 +1,3 @@
+'SignedRow.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedRow.zero_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedRow.negative_example' depends on axioms: [propext, Classical.choice, Quot.sound]

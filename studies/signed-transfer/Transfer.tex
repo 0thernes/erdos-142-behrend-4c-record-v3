@@ -16,7 +16,7 @@
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{prop}[thm]{Proposition}
 \begin{document}
-{\color{ink}\small\textsc{Entry 4c \qquad Three-term progressions \qquad Preprint 1.0.0, 17 December 2026}}
+{\color{ink}\small\textsc{Entry 4c \qquad Three-term progressions \qquad Preprint 1.0.1, 20 December 2026}}
 \par\medskip
 {\huge\bfseries From the signed-memory witness\\[3pt] to sets of integers\par}
 \medskip
@@ -437,8 +437,16 @@ For instance in the triangle variable $d$ the integrand is
  av+e b_e v^2+(-a\beta+2e b_e gv)d-e b_e(B+g)\beta d^2 ,
 \]
 on the intersection with $[0,v/\beta]$. These are the two functions
-\texttt{chi\_p}, \texttt{chi\_m}. For $x\le0$ in an ordinary row there
-is no high interval. In a marked row with $x\le0$ any high interval
+\texttt{chi\_p}, \texttt{chi\_m}. For $x\le0$ the ordinary rows tested here have incoming $h=0$
+and no high interval. Indeed $u=\beta x/2\le0$ and
+$p=h/2$ for all $|h|\le\kappa$ in this range, since
+$u-1/4<h/2$. Thus the upper endpoint
+$\min(p+3/4,1/2+u)$ exceeds the seam $p+1/2$ exactly when
+$h<\beta x$. At $x=0$, $h=-.007$ the high interval is
+$(.4965,.5)$ and contains $.499$. This corrects the unrestricted
+wording in version 1.0.0. The signed comparison in Section 2
+uses the full cancellation formula, including any high branch.
+In a marked row with $x\le0$ any high interval
 lies above $r+\kappa/\beta$, so its corrections vanish.
 
 At fixed marked $t$ one must integrate this ordinary-child formula
@@ -666,6 +674,17 @@ are pointwise on the specified states. Choices at isolated integration
 endpoints affect only null sets. The exclusion of seams and the
 strict negative-memory cutoff are part of the definitions.
 
+The standalone file \texttt{HighInterval.lean} verifies the endpoint
+test for the ordinary rows with $x\le0$ after clearing denominators.
+For integer $D>0$, write $H=Dh$, $U=D\beta x$, $Q=D(T-gx)$ and
+$P=4Dp$. With integral scaled inputs, $-D\le2H$ and $U\le0$,
+\texttt{SignedRow.threshold} proves
+$P+2D<\min(P+3D,2D+2U)$ if and only if $H<U$.
+The file also checks the zero-memory case and the negative-memory
+example above. Its dependencies are propositional extensionality,
+classical choice and quotient soundness. The real-variable reasoning
+above does not assume any rationality restriction.
+
 The standalone file \texttt{Extraction.lean} uses Lean 4.35.0.
 Run \texttt{lean -j1 -DwarningAsError=true Extraction.lean}.
 In namespace \texttt{Transfer}, \texttt{alteration} bounds the loss
@@ -673,7 +692,7 @@ by the number of monochromatic triples, counting each by its start
 and its positive step. The theorem \texttt{free\_layer} proves the
 surviving layers free, \texttt{largest} proves the counting bound,
 and \texttt{extraction} returns one layer and the supported Boolean
-set with the stated size inequality. The dependency reports contain
+set with the stated size inequality. The extraction dependency reports contain
 only propositional extensionality and quotient soundness.
 The analytic comparison, correspondence with Python, torus geometry,
 averaging and limit argument are mathematical proofs on paper.

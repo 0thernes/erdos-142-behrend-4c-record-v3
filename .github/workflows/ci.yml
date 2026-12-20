@@ -47,6 +47,8 @@ jobs:
           python3 -I -B check.py
           lean -j1 -DwarningAsError=true Extraction.lean > actual.txt
           diff -u axioms.txt actual.txt
+          lean -j1 -DwarningAsError=true HighInterval.lean > high-actual.txt
+          diff -u high-axioms.txt high-actual.txt
           sha256sum -c SHA256SUMS
           git diff --exit-code -- marks.tsv
 

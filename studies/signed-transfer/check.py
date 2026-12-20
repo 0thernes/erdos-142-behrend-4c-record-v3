@@ -2,7 +2,7 @@
 # Modified from verify_independent.py, A.S. Donahue v3 revision 785182af.
 # Extension 17 Dec 2026. Removed global curvature test and controls.
 # Check marked continuation at 128 subdivisions per cell and a uniform chord budget.
-# See Transfer.tex for the analysis and prepare.py for the exact change set.
+# See Transfer.tex section 3 for the analysis. The baseline is verify_independent.py at 785182a.
 from __future__ import annotations
 
 import argparse

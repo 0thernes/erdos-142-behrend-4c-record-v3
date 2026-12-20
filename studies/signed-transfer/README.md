@@ -1,6 +1,6 @@
 # From the signed-memory witness to sets of integers
 
-**Study 1.0.0 · 17 December 2026** · [Paper](Transfer.pdf) · [TeX](Transfer.tex) · [Rational check](check.py) · [Finite extraction in Lean](Extraction.lean) · [Dependency reports](axioms.txt)
+**Study 1.0.1 · 20 December 2026** · [Paper](Transfer.pdf) · [TeX](Transfer.tex) · [Rational check](check.py) · [Finite extraction in Lean](Extraction.lean) · [Dependency reports](axioms.txt)
 
 Let $r_3(N)$ denote the maximum size of a subset of the first $N$ integers with no nonconstant three-term progression. The computer-assisted argument in this preprint gives
 
@@ -14,6 +14,12 @@ In natural logarithms the corresponding upper bound is $2.085825874087$. The sta
 
 The [parallel supplement](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/5e18f07b3280f962f0e73a31ec44f474aa077600/studies/integer-extraction) treats the original 19 marked knots and gives ten Lean algebra checks. This companion uses a finer mesh, a curvature allowance and a separate proof of discrete deletion. The two studies share the witness and the plateau identity.
 
+## Correction to the ordinary rows
+
+For $x\le0$ in an ordinary row the high interval is nonempty exactly when $h<\beta x$. At $x=0$ and $h=-0.007$, the point $y=0.499$ lies inside that interval. The earlier sentence omitting $h=0$ was false. The ordinary node loop calls the row function with zero incoming memory. The signed comparison keeps the full two-branch formula. No numerical formula or witness changed.
+
+[HighInterval.lean](HighInterval.lean) checks the scaled integer criterion, the zero-memory implication and the explicit counterexample. See [its dependency reports](high-axioms.txt) and the real-variable derivation in §3.
+
 ## Where the proof obligations are discharged
 
 | Step | Evidence | Scope |
@@ -24,7 +30,7 @@ The [parallel supplement](https://github.com/0thernes/erdos-142-behrend-4c-recor
 | Sampling | Paper §5 | Independent Haar midpoint and step, then deletion of monochromatic starts. Take the interval limit at fixed depth before letting depth grow. |
 | Discrete alteration | Paper §6, [Lean source](Extraction.lean) | All selections, interval lengths and positive layer counts. Each start costs at most its number of bad progressions. |
 
-The full argument uses analysis on paper and exact rational computation. Only the finite alteration in this study is formalized in Lean. In particular no Lean declaration in this directory asserts an unconditional asymptotic bound. The exact checker adapts the earlier independent v3 verifier. Agreement between those programs would not constitute two independent proofs of the new comparison.
+The full argument uses analysis on paper and exact rational computation. Lean formalizes the finite alteration and the scaled high-interval test. In particular no Lean declaration in this directory asserts an unconditional asymptotic bound. The exact checker adapts the earlier independent v3 verifier. Agreement between those programs would not constitute two independent proofs of the new comparison.
 
 ## Reproduction
 
@@ -34,6 +40,8 @@ Run the following from this directory with Python 3.12 and Lean 4.35.0. The only
 python -I -B check.py
 lean -j1 -DwarningAsError=true Extraction.lean > actual.txt
 diff -u axioms.txt actual.txt
+lean -j1 -DwarningAsError=true HighInterval.lean > high-actual.txt
+diff -u high-axioms.txt high-actual.txt
 sha256sum -c SHA256SUMS
 tectonic Transfer.tex
 ~~~
