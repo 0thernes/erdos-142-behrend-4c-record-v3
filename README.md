@@ -31,6 +31,8 @@ The conditional Lean theorem gives the eventual integer bound with base-two coef
 
 For the fixed rate $0.580518449$, the conversion lies strictly between 2.505332198191 and 2.505332198192. This gives no lower bound on the global constant. The new study gives the argument for passing from this witness to integers. The [Tao project snapshot](https://github.com/teorth/optimizationproblems/blob/e6cbdb9034b52774f4c79b1dab990a5b2ba7a340/constants/4c.md) marks the entry with an asterisk. The [two-regime preprint by Lewis](https://github.com/ZachL111/erdos-142/tree/29393e1f42d1cdb228e50ca50c3a28eb05492c03/two-regime-tower) separately reports 2.505331886. Neither report establishes optimality.
 
+**Live table note, 21 December 2026.** The current [Tao 4c table](https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md) lists later starred candidates smaller than \(2.505332199\), including Tir2026-4c, NW2026-4cR3, and Don2026-4c4. Those rows remain asterisked. This local note does not treat any of them as a refereed world record, and it does not change the conditional status of the v3 integer transfer. Erdős #142 remains open.
+
 **Author:** Alexander Stephen Donahue ([ORCID `0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648))  
 **Affiliation:** Independent Researcher, Spokane, Washington, USA
 
